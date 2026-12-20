@@ -8,10 +8,7 @@ window.GALLERY_CONFIG = {
   SUPABASE_ANON_KEY: "sb_publishable_KB5laZi6aEKljqYyNCjerQ_wDJxHxd_",
 
   // 网站名字，显示在左上角和浏览器标签上
-  SITE_NAME: "王家相册",
+  SITE_NAME: "王家相册"
 
-  // 家庭口令（可选）：填了以后，家人第一次打开要输入口令才能看，例如 "0618"。
-  // 留空 "" 就是打开链接直接能看。
-  // 注意：口令只能挡住随手打开的人，不是真正的加密。
-  FAMILY_CODE: "4520"
+  // 家庭口令不再写在这里：它保存在 Supabase 里（见 setup.sql 第 1 步），网页代码里看不到。
 };
