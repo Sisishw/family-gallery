@@ -4,218 +4,214 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
 <title>家庭相册</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600&family=Noto+Sans+SC:wght@400;500&family=Noto+Serif+SC:wght@500;600&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;-webkit-text-size-adjust:100%;text-size-adjust:100%;
---bg:#f7f6f3;--ink:#2b2a28;--mut:#706d67;--line:#e3e0da;--soft:#eeece7;--acc:#2b2a28;--warn:#a8553f;
---sans:Manrope,"Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;--serif:"Noto Serif SC","Songti SC",serif;--h:200px}
-@media(prefers-color-scheme:dark){:root{--bg:#1b1b1a;--ink:#e9e7e3;--mut:#9a968f;--line:#2f2e2c;--soft:#242423;--acc:#e9e7e3;--warn:#d98a74}}
-*{box-sizing:border-box;min-width:0}
+--bg:#ffffff;--bg2:#f2f2f7;--card:#ffffff;--ink:#000000;--mut:#6c6c70;--sep:#d1d1d6;
+--tint:#007aff;--tintbg:rgba(0,122,255,.12);--red:#ff3b30;--redbg:rgba(255,59,48,.12);--fill:rgba(118,118,128,.12);
+--font:-apple-system,BlinkMacSystemFont,"SF Pro Text","PingFang SC","Helvetica Neue","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",sans-serif}
+@media(prefers-color-scheme:dark){:root{--bg:#000000;--bg2:#1c1c1e;--card:#1c1c1e;--ink:#ffffff;--mut:#98989f;--sep:#38383a;--tint:#0a84ff;--tintbg:rgba(10,132,255,.2);--red:#ff453a;--redbg:rgba(255,69,58,.2);--fill:rgba(118,118,128,.24)}}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 html,body{margin:0}
 html{overflow-x:hidden}
-.chev{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
 [hidden]{display:none!important}
-body{background:var(--bg);color:var(--ink);font:16px/1.6 var(--sans);overflow-x:hidden;overflow-x:clip}
+body{background:var(--bg);color:var(--ink);font:17px/1.45 var(--font);overflow-x:hidden;overflow-x:clip}
 button,input,select{font:inherit;color:inherit}
 button{cursor:pointer}
-:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
-.wrap{max-width:1280px;margin:0 auto;padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px))}
-.btn{min-height:44px;padding:0 18px;border-radius:8px;border:1px solid var(--line);background:transparent;font-weight:500;font-size:15px;display:inline-flex;align-items:center;justify-content:center;gap:8px;white-space:nowrap}
-.btn:hover{border-color:var(--ink)}
-.pri{background:var(--ink);border-color:var(--ink);color:var(--bg)}
-.pri:hover{opacity:.85;border-color:var(--ink)}
-.ghost{background:transparent;border-color:rgba(255,255,255,.25);color:#fff}
-.ghost:hover{border-color:#fff}
-.txt{border:0;background:none;padding:0 4px;min-height:40px;color:var(--mut);font-weight:500}
-.txt:hover{color:var(--ink)}
+:focus-visible{outline:3px solid var(--tint);outline-offset:2px}
+.wrap{max-width:1100px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
 
-/* hero stage */
-#hero{background:var(--bg);color:var(--ink);overflow:hidden;position:relative;border-bottom:1px solid var(--line)}
-.nav{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-top:max(18px,env(safe-area-inset-top,0px));padding-bottom:6px;position:relative;z-index:5}
-.mark{font-family:var(--serif);font-weight:600;font-size:18px}
-.heroHead{position:relative;z-index:5;padding-top:clamp(18px,4vw,40px)}
-.heroHead h1{font-family:var(--serif);font-size:clamp(32px,4.6vw,50px);line-height:1.1;margin:0;font-weight:600}
-#sub{color:var(--mut);margin:10px 0 0}
-#stage{--sh:clamp(330px,52vh,520px);--fh:calc(var(--sh)*.58);--fmax:46vw;--floor:76%;position:relative;height:var(--sh);perspective:1100px;overflow:hidden;-webkit-clip-path:inset(0);clip-path:inset(0)}
+/* buttons: always a visible shape */
+.b{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:0 16px;border:0;border-radius:12px;font-size:17px;font-weight:600;white-space:nowrap;text-decoration:none;transition:opacity .15s}
+.b:active{opacity:.55}
+@media(hover:hover){.b:hover{opacity:.82}}
+.b.tint{background:var(--tintbg);color:var(--tint)}
+.b.fill{background:var(--tint);color:#fff}
+.b.gray{background:var(--fill);color:var(--ink)}
+.b.red{background:var(--redbg);color:var(--red)}
+.b.pill{border-radius:999px;min-height:40px;padding:0 14px}
+.b.lg{min-height:54px;font-size:18px;width:100%}
+.b:disabled{opacity:.4}
+
+/* top bar */
+.nav{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid transparent;transition:border-color .2s}
+.nav.scrolled{border-color:var(--sep)}
+.nav .wrap{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;min-height:56px;padding-top:env(safe-area-inset-top,0px)}
+.nav .l{justify-self:start}.nav .r{justify-self:end;display:flex;gap:8px}
+#navTitle{font-weight:600;font-size:17px;opacity:0;transition:opacity .2s;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:40vw}
+.nav.scrolled #navTitle{opacity:1}
+.ttl{padding-top:4px;padding-bottom:6px}
+.ttl h1{font-size:34px;line-height:1.2;font-weight:700;margin:0;letter-spacing:.01em;overflow-wrap:anywhere}
+.ttl p{margin:4px 0 0;color:var(--mut)}
+
+/* slider */
+#stage{--sh:clamp(300px,46vh,460px);--fh:calc(var(--sh)*.62);--fmax:46vw;--floor:78%;position:relative;height:var(--sh);perspective:1100px;overflow:hidden;-webkit-clip-path:inset(0);clip-path:inset(0);margin-top:8px}
 #flow{position:absolute;inset:0;transform-style:preserve-3d}
 .fc{position:absolute;left:50%;top:var(--floor);width:var(--w);transition:transform .9s cubic-bezier(.2,.75,.2,1),opacity .9s;cursor:pointer;will-change:transform}
-.fimg{position:absolute;left:0;right:0;bottom:100%;margin-bottom:2px;border-radius:4px;overflow:hidden;background:var(--soft);box-shadow:0 24px 40px -24px rgba(40,35,30,.45)}
+.fimg{position:absolute;left:0;right:0;bottom:100%;margin-bottom:2px;border-radius:10px;overflow:hidden;background:var(--bg2);box-shadow:0 18px 36px -18px rgba(0,0,0,.35)}
 .fimg::after{content:"";position:absolute;inset:0;background:var(--bg);opacity:var(--dim,0);transition:opacity .9s}
 .fc img{width:100%;height:100%;object-fit:cover;display:block}
-.frefl{border-radius:4px;overflow:hidden;opacity:.3;-webkit-mask-image:linear-gradient(to bottom,rgba(0,0,0,.6),transparent 40%);mask-image:linear-gradient(to bottom,rgba(0,0,0,.6),transparent 40%);pointer-events:none}
+.frefl{border-radius:10px;overflow:hidden;opacity:.28;-webkit-mask-image:linear-gradient(to bottom,rgba(0,0,0,.6),transparent 40%);mask-image:linear-gradient(to bottom,rgba(0,0,0,.6),transparent 40%);pointer-events:none}
 .frefl img{transform:scaleY(-1)}
-#flowCap{position:absolute;left:0;right:0;bottom:clamp(14px,3vh,28px);text-align:center;z-index:5;font-size:15px;color:var(--mut);padding-inline:16px;min-height:24px}
-#flowCap b{color:var(--ink);font-weight:500;margin-right:10px}
-.fnav{position:absolute;top:38%;z-index:6;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:22px;display:grid;place-items:center}
-.fnav:hover{border-color:var(--ink)}
-#fPrev{left:max(2vw,10px)}#fNext{right:max(2vw,10px)}
-@media(max-width:600px){.fnav{display:none}#stage{--sh:clamp(320px,54vh,460px);--fh:calc(var(--sh)*.66);--fmax:84vw;--floor:80%}#flowCap{bottom:10px}}
-@media(prefers-reduced-motion:reduce){.fc,.tile img,.acard img{transition:none!important}}
+#flowCap{position:absolute;left:0;right:0;bottom:8px;text-align:center;z-index:5;color:var(--mut);padding-inline:16px}
+#flowCap b{color:var(--ink);font-weight:600;margin-right:8px}
+.fnav{position:absolute;top:42%;z-index:6;width:46px;height:46px;border-radius:50%;border:0;background:var(--fill);color:var(--ink);display:grid;place-items:center}
+.fnav:active{opacity:.55}
+#fPrev{left:12px}#fNext{right:12px}
 
-/* albums home */
-main{padding-bottom:80px;min-height:40vh}
-.secHead{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;padding-top:clamp(34px,5vw,60px);margin-bottom:22px}
-.secHead h2{font-family:var(--serif);font-size:clamp(24px,2.6vw,30px);line-height:1.15;margin:0;font-weight:600}
-.secHead p{margin:6px 0 0;color:var(--mut)}
-.acts{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-#albums{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(220px,44vw),1fr));gap:clamp(14px,2.4vw,28px)}
-.acard{border:0;padding:0;background:none;text-align:left;display:grid;gap:10px;color:inherit;text-decoration:none}
-.acov{position:relative;aspect-ratio:4/5;border-radius:6px;overflow:hidden;background:var(--soft)}
-.acov img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s cubic-bezier(.2,.75,.2,1)}
-.acard:hover .acov img{transform:scale(1.04)}
-.acov .n{position:absolute;right:10px;bottom:10px;background:rgba(255,255,255,.86);color:#2b2a28;font-size:13px;padding:2px 9px;border-radius:4px}
-.acov .none{position:absolute;inset:0;display:grid;place-items:center;color:var(--mut);font-size:14px}
-.acard b{font-size:16px;font-weight:500;line-height:1.3;display:block}
-.acard span.d{color:var(--mut);font-size:13px}
-.anew .acov{border:1.5px dashed var(--line);background:transparent;display:grid;place-items:center;color:var(--mut);font-weight:600}
-.anew .acov span{display:grid;justify-items:center;gap:6px}
-.anew .acov big{font-size:30px;line-height:1;font-weight:300}
-.anew:hover .acov{border-color:var(--ink);color:var(--ink)}
+/* sections */
+.sec{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-top:26px;margin-bottom:14px}
+.sec h2{font-size:22px;font-weight:700;margin:0}
+#albums{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:22px 18px}
+.acard{display:grid;gap:6px;color:inherit;text-decoration:none;border:0;background:none;padding:0;text-align:left;align-content:start}
+.acov{position:relative;aspect-ratio:1;border-radius:12px;overflow:hidden;background:var(--bg2)}
+.acov img{width:100%;height:100%;object-fit:cover;display:block}
+.acard:active .acov{opacity:.7}
+.acard b{font-weight:500;font-size:17px;line-height:1.3;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.acard span{color:var(--mut);font-size:15px}
+.anew .acov{display:grid;place-items:center;color:var(--tint);background:var(--tintbg)}
+.anew .acov div{display:grid;justify-items:center;gap:6px;font-weight:600}
+.anew svg.i{width:34px;height:34px}
 
-/* album view */
-.back{display:inline-flex;align-items:center;gap:6px;min-height:44px;border:0;background:none;padding:0;color:var(--mut);font-weight:500;margin-top:18px}
-.back:hover{color:var(--ink)}
-#albumView .secHead{padding-top:8px}
-.grid{display:flex;flex-wrap:wrap;gap:6px}
-.grid::after{content:"";flex-grow:999}
-.tile{position:relative;border:0;padding:0;background:var(--soft);overflow:hidden;border-radius:3px;display:block}
-.tile i{display:block}
-.tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .5s}
-.tile:hover img{transform:scale(1.03)}
-.tile .ck{position:absolute;top:8px;left:8px;width:26px;height:26px;border-radius:50%;border:2px solid #fff;background:rgba(0,0,0,.25);display:none;place-items:center;color:#fff;font-size:15px;font-weight:800}
+/* album page */
+.acts{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0 16px}
+#photoGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:4px}
+.tile{position:relative;aspect-ratio:1;border:0;padding:0;background:var(--bg2);overflow:hidden;display:block}
+.tile img{width:100%;height:100%;object-fit:cover;display:block}
+.tile:active{opacity:.75}
+.tile.add{display:grid;place-items:center;color:var(--tint);background:var(--tintbg);font-weight:600;font-size:15px}
+.tile.add div{display:grid;justify-items:center;gap:6px}
+.tile.add svg.i{width:32px;height:32px}
+.tile .ck{position:absolute;right:6px;bottom:6px;width:28px;height:28px;border-radius:50%;border:2px solid #fff;background:rgba(0,0,0,.2);display:none;place-items:center;box-shadow:0 1px 3px rgba(0,0,0,.3)}
+.tile .ck svg{width:16px;height:16px;stroke:#fff;stroke-width:3;fill:none;opacity:0}
 .selecting .tile .ck{display:grid}
-.tile.sel .ck{background:#2b2a28;border-color:#fff}
-.tile.sel img{transform:scale(.92);border-radius:6px}
-.month{margin:26px 0 10px;font-size:14px;color:var(--mut);font-weight:500}
-#selBar{position:fixed;left:50%;bottom:max(16px,env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:20;background:var(--ink);color:var(--bg);border-radius:12px;padding:8px 8px 8px 18px;display:flex;align-items:center;gap:10px;box-shadow:0 16px 40px rgba(40,35,30,.25);max-width:calc(100% - 24px);flex-wrap:wrap}
-#selBar .btn{min-height:44px;border:0;background:var(--bg);color:var(--ink)}
-#selBar .del{background:transparent;color:var(--bg);border:1px solid currentColor}
-#selBar .cx{background:transparent;color:var(--bg);opacity:.75}
+.selecting .tile.add{display:none}
+.tile.sel .ck{background:var(--tint)}
+.tile.sel .ck svg{opacity:1}
+.tile.sel img{opacity:.8}
 #status{color:var(--mut);padding:40px 0}
-.empty{padding:28px 0;color:var(--mut)}
 
-footer{border-top:1px solid var(--line);color:var(--mut);font-size:14px}
-footer .wrap{padding-block:22px calc(22px + env(safe-area-inset-bottom,0px));display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
-#banner{background:var(--soft);color:var(--ink);border-bottom:1px solid var(--line);font-size:14px;text-align:center;padding:10px 16px}
+/* bottom bars */
+.bbar{position:fixed;left:0;right:0;bottom:0;z-index:25;background:var(--bg);border-top:1px solid var(--sep);padding:10px max(16px,env(safe-area-inset-left,0px)) calc(10px + env(safe-area-inset-bottom,0px))}
+#selBar .in{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:560px;margin:0 auto}
+#selN{grid-column:1/-1;text-align:center;color:var(--mut);font-size:15px}
+#upBar{display:none}
+body.selecting #upBar{display:none!important}
+body.selecting footer .wrap{padding-bottom:calc(140px + env(safe-area-inset-bottom,0px))}
+footer{color:var(--mut);font-size:15px;border-top:1px solid var(--sep);margin-top:40px}
+footer .wrap{padding-top:18px;padding-bottom:calc(24px + env(safe-area-inset-bottom,0px));display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+#banner{background:var(--bg2);color:var(--ink);font-size:15px;text-align:center;padding:10px 16px}
+#toast{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:90;background:rgba(40,40,40,.92);color:#fff;padding:12px 18px;border-radius:14px;font-size:16px;pointer-events:none;opacity:0;transition:opacity .25s;max-width:calc(100% - 40px);text-align:center}
+#toast.on{opacity:1}
 
 /* gate */
-#gate{position:fixed;inset:0;z-index:60;background:var(--bg);color:var(--ink);display:grid;place-items:center;padding:24px}
-#gate form{display:grid;gap:14px;width:min(360px,100%);text-align:center}
-#gate h2{font-family:var(--serif);font-size:32px;margin:0;font-weight:600}
+#gate{position:fixed;inset:0;z-index:80;background:var(--bg);display:grid;place-items:center;padding:24px}
+#gate form{display:grid;gap:14px;width:min(380px,100%);text-align:center}
+#gate h2{font-size:34px;font-weight:700;margin:0}
 #gate p{color:var(--mut);margin:0}
-#gate input{min-height:52px;border-radius:8px;border:1px solid var(--line);background:var(--soft);color:var(--ink);font-size:18px;text-align:center;letter-spacing:.1em;padding:0 14px}
-#gateMsg{color:var(--warn);min-height:22px}
+#gateCode{min-height:56px;border-radius:12px;border:0;background:var(--fill);font-size:22px;text-align:center;letter-spacing:.15em;padding:0 14px}
+#gateMsg{color:var(--red)!important;min-height:24px}
 
-/* dialogs */
-dialog{border:0;padding:0;background:var(--bg);color:var(--ink);border-radius:12px;width:min(500px,calc(100% - 32px));box-shadow:0 30px 70px rgba(40,35,30,.25)}
-dialog::backdrop{background:rgba(30,28,25,.4)}
-.dlg{padding:24px;display:grid;gap:14px}
-.dlg h3{margin:0;font-family:var(--serif);font-size:22px;font-weight:600}
-.dlg label{display:grid;gap:6px;font-size:14px;color:var(--mut)}
-.in[type=date]{-webkit-appearance:none;appearance:none;display:block;line-height:44px}
-.in{min-height:44px;border:1px solid var(--line);border-radius:8px;padding:0 12px;background:var(--soft);font-size:16px;color:var(--ink);width:100%}
-#drop{border:1.5px dashed var(--line);border-radius:12px;padding:22px 16px;text-align:center;color:var(--mut);cursor:pointer;display:grid;justify-items:center;gap:4px;background:var(--soft)}
-#drop svg{width:34px;height:34px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linejoin:round}
-#drop b{color:var(--ink);font-size:17px;font-weight:500}
-.more summary{cursor:pointer;color:var(--mut);min-height:44px;display:flex;align-items:center}
-.more .row2{margin-top:4px}
-.choices{display:grid;gap:8px;max-height:55vh;overflow-y:auto}
-.choice{min-height:54px;border:1px solid var(--line);border-radius:12px;background:var(--soft);font-size:17px;text-align:left;padding:0 18px}
-.choice:hover{border-color:var(--ink)}
-.choice.warn{color:var(--warn)}
-#chCancel{min-height:50px}
-#drop.on,#drop:hover{border-color:var(--ink);color:var(--ink)}
-#drop input{position:absolute;opacity:0;width:1px;height:1px}
-#picked{display:flex;gap:6px;flex-wrap:wrap}
-#picked img{width:54px;height:54px;object-fit:cover;border-radius:6px}
-.row{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap}
-.row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
-@media(max-width:480px){.row2{grid-template-columns:1fr}}
-.prog{height:4px;background:var(--soft);border-radius:4px;overflow:hidden}
-.prog i{display:block;height:100%;width:0;background:var(--acc);transition:width .3s}
-.msg{font-size:14px;color:var(--mut);margin:0}
-.err{color:var(--warn)}
-.sug{display:flex;gap:6px;flex-wrap:wrap}
-.sug button{border:1px solid var(--line);background:none;border-radius:999px;min-height:36px;padding:0 12px;font-size:14px}
-.sug button:hover{border-color:var(--ink)}
+/* dialogs & sheets */
+dialog{border:0;padding:0;background:var(--bg);color:var(--ink);border-radius:14px;width:min(480px,calc(100% - 32px));max-height:calc(100% - 32px);box-shadow:0 20px 60px rgba(0,0,0,.25)}
+dialog::backdrop{background:rgba(0,0,0,.4)}
+.dlg{padding:20px;display:grid;gap:14px}
+.dlg h3{margin:0;font-size:20px;font-weight:700;text-align:center}
+.grab{width:40px;height:5px;border-radius:3px;background:var(--sep);margin:-8px auto 0;display:none}
+.dlg label:not(.b){display:grid;gap:6px;font-size:15px;color:var(--mut)}
+.inp{min-height:50px;border:0;border-radius:12px;padding:0 14px;background:var(--fill);font-size:17px;color:var(--ink);width:100%}
+.inp[type=date]{-webkit-appearance:none;appearance:none;display:block;line-height:50px}
+.rowbtn{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:54px;border:0;border-radius:12px;background:var(--fill);padding:0 10px 0 14px;font-size:17px;color:var(--ink);text-align:left;width:100%}
+.rowbtn span{color:var(--tint);font-weight:600;display:flex;align-items:center;gap:2px;overflow:hidden}
+.rowbtn b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rowbtn:active{opacity:.6}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#pickBtn{position:relative;flex-direction:column;min-height:100px;gap:6px;cursor:pointer;white-space:normal;text-align:center}
+#pickBtn svg.i{width:30px;height:30px}
+#files{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}
+#picked{display:grid;grid-template-columns:repeat(auto-fill,minmax(56px,1fr));gap:4px}
+#picked:empty{display:none}
+#picked img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:6px}
+.more summary{cursor:pointer;color:var(--tint);font-weight:600;min-height:44px;display:flex;align-items:center;justify-content:center}
+.more>div{display:grid;gap:12px;margin-top:6px}
+.prog{height:6px;background:var(--fill);border-radius:6px;overflow:hidden}
+.prog i{display:block;height:100%;width:0;background:var(--tint);transition:width .3s}
+.msg{font-size:15px;color:var(--mut);margin:0;text-align:center}
+.msg:empty{display:none}
+.err{color:var(--red)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
 
-/* viewer: whole photo on one screen */
-#lb{width:100%;height:100%;height:100dvh;max-width:none;max-height:none;margin:0;border-radius:0;background:#141312;color:#eee;display:none;flex-direction:column;overflow:hidden}
+/* action sheet */
+#chDlg{background:transparent;box-shadow:none;width:min(440px,calc(100% - 16px));overflow:visible}
+.sheetGroup{background:var(--card);border-radius:14px;overflow:hidden}
+#chT{padding:14px 16px;text-align:center;color:var(--mut);font-size:15px}
+.chList{max-height:56vh;overflow-y:auto}
+.ch{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;min-height:58px;border:0;border-top:1px solid var(--sep);background:none;color:var(--tint);font-size:20px;padding:0 16px}
+#chT[hidden]+.chList .ch:first-child{border-top:0}
+.ch.warn{color:var(--red)}
+.ch.album{justify-content:flex-start;color:var(--ink);font-size:18px;text-align:left;min-height:64px}
+.ch.album>span:not(.ph){overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ch.album img,.ch.album .ph{width:44px;height:44px;border-radius:8px;object-fit:cover;background:var(--bg2);flex:none}
+.ch.album small{margin-left:auto;color:var(--mut);font-size:15px;flex:none}
+.ch.album.newa{color:var(--tint);font-weight:600}
+.ch.album.newa .ph{display:grid;place-items:center;background:var(--tintbg)}
+.ch:active{background:var(--fill)}
+#chCancel{margin-top:8px;width:100%;min-height:58px;border:0;border-radius:14px;background:var(--card);color:var(--tint);font-size:20px;font-weight:600}
+
+/* alert */
+#cfDlg{width:min(300px,calc(100% - 40px));text-align:center;background:var(--card)}
+#cfDlg .body{padding:20px 18px 16px}
+#cfT{font-size:18px;font-weight:600;margin:0 0 6px}
+#cfP{font-size:15px;color:var(--mut);margin:0}
+#cfP:empty{display:none}
+#cfDlg .btns{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--sep)}
+#cfDlg .btns button{min-height:52px;border:0;background:none;color:var(--tint);font-size:18px}
+#cfDlg .btns button:active{background:var(--fill)}
+#cfNo{border-right:1px solid var(--sep)!important}
+#cfYes{font-weight:600}
+#cfYes.warn{color:var(--red)}
+#cfDlg.one .btns{grid-template-columns:1fr}#cfDlg.one #cfNo{display:none}
+
+/* viewer */
+#lb{width:100%;height:100%;height:100dvh;max-width:none;max-height:none;margin:0;border-radius:0;background:var(--bg);color:var(--ink);display:none;flex-direction:column;overflow:hidden;transition:background .2s}
 #lb[open]{display:flex}
-.lbtop{flex:none;display:flex;align-items:center;gap:10px;padding:max(8px,env(safe-area-inset-top,0px)) 12px 6px}
-.lbtop .sp{width:44px;flex:none}
-#count{flex:1;text-align:center;color:#a8a49d;font-size:15px}
-.ib{width:44px;height:44px;flex:none;border-radius:50%;border:0;background:rgba(255,255,255,.08);color:#fff;font-size:20px;display:grid;place-items:center}
-.ib:hover{background:rgba(255,255,255,.18)}
+#lb.bare{background:#000}
+.lbtop{flex:none;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;padding:calc(6px + env(safe-area-inset-top,0px)) 12px 6px}
+.lbtop .c{text-align:center;line-height:1.25}
+#lbDate{font-weight:600;font-size:17px}
+#lbSub{font-size:13px;color:var(--mut)}
 #strip{flex:1;min-height:0;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior:contain}
 #strip::-webkit-scrollbar{display:none}
-#strip figure{flex:0 0 100%;height:100%;scroll-snap-align:center;margin:0;padding:6px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+#strip figure{flex:0 0 100%;height:100%;scroll-snap-align:center;margin:0;display:flex;align-items:center;justify-content:center;overflow:hidden}
 #strip img{display:block;max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;user-select:none;-webkit-user-select:none;-webkit-user-drag:none}
-#strip figure.zoom{display:block;overflow:auto;padding:0}
+#strip figure.zoom{display:block;overflow:auto}
 #strip figure.zoom img{max-width:none;max-height:none;width:230%}
 #lb.zoomed #strip{overflow-x:hidden;scroll-snap-type:none}
-.lnav{position:absolute;top:50%;transform:translateY(-50%);z-index:2}
+.lnav{position:absolute;top:50%;transform:translateY(-50%);z-index:2;width:46px;height:46px;border-radius:50%;border:0;background:var(--fill);color:var(--ink);display:grid;place-items:center}
 #prev{left:12px}#next{right:12px}
-#info{flex:none;padding:8px 16px calc(8px + env(safe-area-inset-bottom,0px));border-top:1px solid #2a2826}
-.txtline{text-align:center;min-height:46px;max-width:640px;margin:0 auto}
-#lbCap{font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#lbMeta{color:#a8a49d;font-size:13px}
-.tools{display:flex;justify-content:space-around;max-width:420px;margin:4px auto 0}
-.tool{border:0;background:none;color:#e9e7e3;display:grid;justify-items:center;gap:3px;min-width:76px;min-height:54px;font-size:13px;padding:4px;border-radius:10px}
-.tool:hover{background:rgba(255,255,255,.06)}
-.tool svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
-.tool.del{color:#e39a86}
-#lb.bare .lbtop,#lb.bare #info,#lb.bare .lnav{visibility:hidden}
-#lbHint{position:absolute;left:50%;top:64px;transform:translateX(-50%);background:rgba(255,255,255,.12);color:#ddd;font-size:13px;padding:6px 12px;border-radius:8px;pointer-events:none;transition:opacity .6s;white-space:nowrap}
+#lbCap{text-align:center;padding:8px 16px 0;min-height:30px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tools{flex:none;display:grid;grid-template-columns:repeat(3,1fr);gap:10px;max-width:520px;width:100%;margin:0 auto;padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px))}
+.tools .b{min-height:60px;flex-direction:column;gap:2px;font-size:15px}
+#lb.bare .lbtop,#lb.bare .tools,#lb.bare #lbCap,#lb.bare .lnav{visibility:hidden}
+#lbHint{position:absolute;left:50%;top:calc(70px + env(safe-area-inset-top,0px));transform:translateX(-50%);background:rgba(40,40,40,.85);color:#fff;font-size:14px;padding:8px 14px;border-radius:10px;pointer-events:none;transition:opacity .6s;white-space:nowrap}
 
-/* album page bar */
-.avbar{position:sticky;top:0;z-index:8;display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:54px;background:var(--bg);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);margin-inline:calc(-1*max(4vw,16px));padding-inline:max(4vw,16px);border-bottom:1px solid var(--line)}
-.avbar .back{margin:0}
-.avbar .txt{font-size:16px;color:var(--ink)}
-body.inAlbum #hero{display:none}
-#albumView .secHead{padding-top:22px}
-.fab{display:none}
-
-/* phones: like a photo album app */
-@media(max-width:600px){
-  body{font-size:17px}
-  .btn{min-height:48px;font-size:16px;padding:0 16px}
-  .txt{min-height:48px}
-  .back{font-size:17px;color:var(--ink)}
-  .heroHead h1{font-size:32px}
-  #sub{font-size:16px}
-  .nav #upTop{display:none}
-  .avbar{min-height:60px}
-  #selBar{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:12px;bottom:calc(10px + env(safe-area-inset-bottom,0px))}
-  #selN{align-self:center;font-size:17px}
-  #selCancel{justify-self:end}
-  #selBar .btn{min-height:50px;font-size:17px}
-  .tile .ck{width:30px;height:30px;font-size:17px}
-  .tools .tool{min-width:84px;min-height:60px;font-size:14px}
-  .fab{display:flex;align-items:center;justify-content:center;position:fixed;left:16px;right:16px;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:15;height:56px;border-radius:14px;border:0;background:var(--ink);color:var(--bg);font-size:18px;font-weight:500;box-shadow:0 10px 28px rgba(40,35,30,.28)}
-  body.selecting .fab{display:none}
-  #upTop,#avUpload{display:none}
-  .lnav{display:none}
-  #albums{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 12px}
-  .acard b{font-size:15px}
-  .secHead{padding-top:28px;margin-bottom:16px}
-  #albumView .secHead{padding-top:16px}
-  #albumView .secHead .acts{width:100%}
-  #photoGrid{margin-inline:calc(-1*max(4vw,16px))}
-  .month{padding-inline:max(4vw,16px)}
-  .grid{gap:2px}
-  .grid::after{display:none}
-  .grid .tile{flex:0 0 calc((100% - 4px)/3)!important;border-radius:0}
-  .grid .tile i{padding-bottom:100%!important}
-  .tile:hover img{transform:none}
-  #selBar{left:12px;right:12px;transform:none;max-width:none;justify-content:space-between;border-radius:14px}
-  dialog:not(#lb){width:100%;max-width:100%;margin:auto 0 0;border-radius:16px 16px 0 0}
-  dialog:not(#lb) .dlg{padding-bottom:calc(24px + env(safe-area-inset-bottom,0px))}
-  dialog:not(#lb) .row .btn{flex:1;min-height:48px}
-  footer .wrap{padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}
+@media(max-width:640px){
+  #stage{--sh:clamp(300px,50vh,430px);--fh:calc(var(--sh)*.68);--fmax:86vw;--floor:82%}
+  .fnav,.lnav{display:none}
+  #albums{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 14px}
+  #photoGrid{grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;margin-inline:calc(-1*max(20px,env(safe-area-inset-left,0px)))}
+  #upBar{display:block}
+  .hideS{display:none!important}
+  footer .wrap{padding-bottom:calc(100px + env(safe-area-inset-bottom,0px))}
+  dialog:not(#lb):not(#cfDlg){width:100%;max-width:100%;margin:auto 0 0;border-radius:16px 16px 0 0;max-height:92%}
+  dialog:not(#lb):not(#cfDlg):not(#chDlg) .dlg{padding-bottom:calc(20px + env(safe-area-inset-bottom,0px))}
+  .grab{display:block}
+  #chDlg{width:calc(100% - 16px);margin:auto 8px calc(8px + env(safe-area-inset-bottom,0px));border-radius:0}
 }
+@media(prefers-reduced-motion:reduce){.fc,.fimg::after{transition:none!important}}
 </style>
 </head>
 <body>
@@ -227,149 +223,141 @@ body.inAlbum #hero{display:none}
     <p>请输入家庭口令</p>
     <input id="gateCode" type="password" autocomplete="off" aria-label="家庭口令">
     <p id="gateMsg"></p>
-    <button class="btn pri" type="submit" id="gateGo">进入相册</button>
-    <p style="font-size:13px">每台设备只需要输入一次，之后会自动记住</p>
+    <button class="b fill lg" type="submit" id="gateGo">进入相册</button>
+    <p style="font-size:15px">每台手机只需要输入一次，之后会自动记住</p>
   </form>
 </div>
 
-<header id="hero">
-  <div class="wrap nav">
-    <span class="mark siteName">家庭相册</span>
-    <button class="btn pri" id="upTop">上传照片</button>
-  </div>
-  <div class="wrap heroHead">
-    <h1 class="siteName">家庭相册</h1>
-    <p id="sub">正在打开…</p>
-  </div>
-  <div id="stage">
-    <div id="flow"></div>
-    <button class="fnav" id="fPrev" aria-label="上一张"><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
-    <button class="fnav" id="fNext" aria-label="下一张"><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
-    <div id="flowCap"></div>
+<header class="nav" id="nav">
+  <div class="wrap">
+    <div class="l"><button class="b tint pill" id="backBtn" hidden><svg class="i" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>相册</button></div>
+    <div id="navTitle"></div>
+    <div class="r">
+      <button class="b tint pill" id="avSelect" hidden>选择</button>
+      <button class="b fill pill hideS" id="upTop">＋ 上传照片</button>
+    </div>
   </div>
 </header>
 
 <main class="wrap">
+  <div class="ttl"><h1 id="title" class="siteName">家庭相册</h1><p id="sub">正在打开…</p></div>
   <div id="status">加载中…</div>
 
   <section id="home" hidden>
-    <div class="secHead">
-      <div><h2>相册</h2><p id="homeSub"></p></div>
+    <div id="stage">
+      <div id="flow"></div>
+      <button class="fnav" id="fPrev" aria-label="上一张"><svg class="i" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <button class="fnav" id="fNext" aria-label="下一张"><svg class="i" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+      <div id="flowCap"></div>
     </div>
+    <div class="sec"><h2>相册</h2><button class="b tint pill" id="newAlbumTop">＋ 新建相册</button></div>
     <div id="albums"></div>
   </section>
 
   <section id="albumView" hidden>
-    <div class="avbar"><button class="back" id="backBtn"><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>全部相册</button><button class="btn" id="avSelect">选择</button></div>
-    <div class="secHead">
-      <div><h2 id="avTitle"></h2><p id="avSub"></p></div>
-      <div class="acts">
-        <button class="btn" id="avMore">更多</button>
-        <button class="btn pri" id="avUpload">上传到这里</button>
-      </div>
+    <div class="acts">
+      <button class="b fill hideS" id="avUpload">＋ 添加照片</button>
+      <button class="b gray" id="avMore">相册设置</button>
     </div>
     <div id="photoGrid"></div>
   </section>
 </main>
 
-<div id="selBar" hidden>
-  <span id="selN">已选 0 张</span>
-  <button class="btn cx" id="selCancel">取消</button>
-  <button class="btn" id="selMoveGo">移到相册</button>
-  <button class="btn del" id="selDel">删除</button>
-</div>
+<footer><div class="wrap"><span>家人的照片，放在一起慢慢看</span><button class="b gray" id="leaveBtn" hidden>在这台手机上退出</button></div></footer>
 
-<footer><div class="wrap"><span>家人的照片，放在一起慢慢看</span><button class="txt" id="leaveBtn" hidden>在这台设备上退出</button></div></footer>
+<div class="bbar" id="upBar"><button class="b fill lg" id="fab">＋ 上传照片</button></div>
+<div class="bbar" id="selBar" hidden>
+  <div class="in">
+    <div id="selN">请点选照片</div>
+    <button class="b tint lg" id="selMoveGo">移到相册</button>
+    <button class="b red lg" id="selDel">删除</button>
+  </div>
+</div>
+<div id="toast" role="status"></div>
 
 <dialog id="upDlg">
   <form class="dlg" id="upForm" method="dialog">
+    <div class="grab"></div>
     <h3>上传照片</h3>
-    <label id="drop" for="files">
+    <label class="b tint lg" id="pickBtn" for="files">
       <input id="files" type="file" accept="image/*" multiple>
-      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="1.8"/><path d="M21 16l-5-5-8 8"/></svg>
-      <b>点这里，从相册选照片</b>
-      <small>可以一次选很多张</small>
+      <svg class="i" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="1.8"/><path d="M21 16l-5-5-8 8"/></svg>
+      <span id="pickT">从手机相册选照片</span>
     </label>
     <div id="picked"></div>
-    <label>放进哪个相册<select id="upAlbum" class="in"></select></label>
-    <label id="upNewWrap" hidden>新相册的名字<input id="upNew" class="in" type="text" maxlength="24" placeholder="例如：2026 春节"></label>
+    <button class="rowbtn" type="button" id="upAlbumBtn">放进相册<span><b id="upAlbumName"></b><svg class="i" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></span></button>
+    <label id="upNewWrap" hidden>新相册的名字<input id="upNew" class="inp" type="text" maxlength="24" placeholder="例如：2026 春节"></label>
     <details class="more"><summary>更多选项（日期、描述）</summary>
-      <div class="row2">
-        <label>拍摄日期（不填就用照片自己的日期）<input id="upDate" class="in" type="date"></label>
-        <label>描述<input id="upCap" class="in" type="text" placeholder="例如：外婆八十大寿"></label>
+      <div>
+        <label>拍摄日期（不填就用照片自己的日期）<input id="upDate" class="inp" type="date"></label>
+        <label>描述<input id="upCap" class="inp" type="text" placeholder="例如：外婆八十大寿"></label>
       </div>
     </details>
     <div class="prog" hidden id="prog"><i></i></div>
     <p class="msg" id="upMsg"></p>
-    <div class="row">
-      <button class="btn" type="button" id="upCancel">取消</button>
-      <button class="btn pri" type="submit" id="upGo">开始上传</button>
+    <div class="two">
+      <button class="b gray lg" type="button" id="upCancel">取消</button>
+      <button class="b fill lg" type="submit" id="upGo">上传</button>
     </div>
   </form>
 </dialog>
 
 <dialog id="alDlg">
   <form class="dlg" id="alForm" method="dialog">
+    <div class="grab"></div>
     <h3 id="alT">新建相册</h3>
-    <label>相册名称<input id="alName" class="in" type="text" maxlength="24" required></label>
-    <div class="sug" id="sug"></div>
-    <p class="msg" id="alMsg"></p>
-    <div class="row">
-      <button class="btn" type="button" id="alCancel">取消</button>
-      <button class="btn pri" type="submit">保存</button>
+    <label>相册名字<input id="alName" class="inp" type="text" maxlength="24" required></label>
+    <div class="chips" id="sug"></div>
+    <p class="msg err" id="alMsg"></p>
+    <div class="two">
+      <button class="b gray lg" type="button" id="alCancel">取消</button>
+      <button class="b fill lg" type="submit">保存</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="edDlg">
+  <form class="dlg" id="edForm" method="dialog">
+    <div class="grab"></div>
+    <h3>编辑照片</h3>
+    <label>描述<input id="eCap" class="inp" type="text" placeholder="例如：外婆八十大寿"></label>
+    <label>拍摄日期<input id="eDate" class="inp" type="date"></label>
+    <div class="two">
+      <button class="b gray lg" type="button" id="edCancel">取消</button>
+      <button class="b fill lg" type="submit">保存</button>
     </div>
   </form>
 </dialog>
 
 <dialog id="chDlg">
-  <div class="dlg">
-    <h3 id="chT"></h3>
-    <div class="choices" id="chList"></div>
-    <button class="btn" type="button" id="chCancel">取消</button>
-  </div>
+  <div class="sheetGroup"><div id="chT"></div><div class="chList" id="chList"></div></div>
+  <button id="chCancel" type="button">取消</button>
 </dialog>
 
 <dialog id="cfDlg">
-  <form class="dlg" id="cfForm" method="dialog">
-    <h3 id="cfT">确定吗？</h3>
-    <p class="msg" id="cfP"></p>
-    <div class="row">
-      <button class="btn" type="button" id="cfNo">取消</button>
-      <button class="btn pri" type="submit" id="cfYes">确定</button>
-    </div>
+  <form id="cfForm" method="dialog">
+    <div class="body"><p id="cfT"></p><p id="cfP"></p></div>
+    <div class="btns"><button type="button" id="cfNo">取消</button><button type="submit" id="cfYes">确定</button></div>
   </form>
 </dialog>
 
 <dialog id="lb" aria-label="查看照片">
-  <div class="lbtop"><button class="ib" id="close" aria-label="关闭">✕</button><span id="count"></span><span class="sp"></span></div>
-  <button class="ib lnav" id="prev" aria-label="上一张"><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
-  <button class="ib lnav" id="next" aria-label="下一张"><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+  <div class="lbtop">
+    <div><button class="b tint pill" id="close">完成</button></div>
+    <div class="c"><div id="lbDate"></div><div id="lbSub"></div></div>
+    <div></div>
+  </div>
+  <button class="lnav" id="prev" aria-label="上一张"><svg class="i" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <button class="lnav" id="next" aria-label="下一张"><svg class="i" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
   <div id="strip"></div>
   <div id="lbHint">左右滑动换照片 · 双击放大 · 下滑关闭</div>
-  <div id="info">
-    <div class="txtline"><div id="lbCap"></div><div id="lbMeta"></div></div>
-    <div class="tools">
-      <button class="tool" id="tEdit"><svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg><span>编辑</span></button>
-      <button class="tool" id="tMove"><svg viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M10 13h6M13 10l3 3-3 3"/></svg><span>换相册</span></button>
-      <button class="tool del" id="tDel"><svg viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4h6v3"/></svg><span>删除</span></button>
-    </div>
+  <div id="lbCap"></div>
+  <div class="tools">
+    <button class="b gray" id="tEdit"><svg class="i" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg>编辑</button>
+    <button class="b gray" id="tMove"><svg class="i" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M10 13h6M13 10l3 3-3 3"/></svg>换相册</button>
+    <button class="b red" id="tDel"><svg class="i" viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4h6v3"/></svg>删除</button>
   </div>
 </dialog>
-
-<dialog id="edDlg">
-  <form class="dlg" id="edForm" method="dialog">
-    <h3 id="edT">编辑照片</h3>
-    <label>放在哪个相册<select id="eAlb" class="in"></select></label>
-    <label>描述<input id="eCap" class="in" type="text" placeholder="例如：外婆八十大寿"></label>
-    <label>拍摄日期<input id="eDate" class="in" type="date"></label>
-    <div class="row">
-      <button class="btn" type="button" id="edCancel">取消</button>
-      <button class="btn pri" type="submit">保存</button>
-    </div>
-  </form>
-</dialog>
-
-<button class="fab" id="fab">＋ 上传照片</button>
 
 <script src="config.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.118.0/dist/umd/supabase.js"></script>
@@ -385,6 +373,7 @@ const configured=/^https:\/\/[a-z0-9-]+\.supabase\.co$/i.test(SB_URL)&&SB_KEY.le
 const SUG=['旅行','节日','日常','孩子成长','老照片','聚会','宠物'];
 const NONE='none';
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const ICON_PLUS='<svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>';
 let sb=null,demo=false,albums=[],photos=[],ready=false,route={v:'home'},view=[],lbIdx=0,selecting=false,sel=new Set();
 
 const siteName=cfg.SITE_NAME||'家庭相册';
@@ -398,34 +387,42 @@ const fmtDate=d=>{if(!d)return '日期未知';const [y,m,dd]=d.split('-');return
 const ratio=p=>Math.max(.45,Math.min(2.6,(p.w||4)/(p.h||3)));
 const byDate=(a,b)=>(b.date||'').localeCompare(a.date||'')||(b.added||0)-(a.added||0);
 const photosOf=id=>photos.filter(p=>id===NONE?!inAlbum(p):p.album===id).sort(byDate);
-const rangeTxt=list=>{const ds=list.map(p=>p.date).filter(Boolean).sort();if(!ds.length)return '';const a=ds[0].slice(0,4),b=ds[ds.length-1].slice(0,4);return a===b?a:`${a}–${b}`};
 
-/* ---------- confirm dialog ---------- */
-function ask(title,text,yes='确定'){
-  return new Promise(res=>{const d=$('#cfDlg');$('#cfT').textContent=title;$('#cfP').textContent=text;$('#cfYes').textContent=yes;
-    const done=v=>{d.close();res(v)};$('#cfNo').onclick=()=>done(false);$('#cfForm').onsubmit=e=>{e.preventDefault();done(true)};d.oncancel=()=>res(false);d.showModal()});
+/* ---------- small helpers: toast, alert, action sheet ---------- */
+let tt;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),2200)}
+function ask(title,text,yes='确定',opt={}){
+  return new Promise(res=>{const d=$('#cfDlg');$('#cfT').textContent=title;$('#cfP').textContent=text||'';$('#cfYes').textContent=yes;
+    $('#cfYes').classList.toggle('warn',!!opt.warn);d.classList.toggle('one',!!opt.one);
+    let v=false;$('#cfNo').onclick=()=>d.close();$('#cfForm').onsubmit=e=>{e.preventDefault();v=true;d.close()};d.onclose=()=>res(v);d.showModal()});
 }
-function demoBlock(){if(demo){ask('示例模式','连接 Supabase 后才能保存修改。按「使用说明」填好 config.js 即可。','知道了');return true}return false}
-
-/* big-button choice sheet: resolves the chosen key, or null */
-function choose(title,items){
-  return new Promise(res=>{const d=$('#chDlg');$('#chT').textContent=title;
-    $('#chList').innerHTML=items.map(([k,l,warn])=>`<button class="choice${warn?' warn':''}" data-k="${esc(k)}">${esc(l)}</button>`).join('');
-    let v=null;$('#chList').onclick=e=>{const b=e.target.closest('.choice');if(b){v=b.dataset.k;d.close()}};
+const say=(t,m)=>ask(t,m,'好',{one:true});
+function demoBlock(){if(demo){say('这是示例画面','连接 Supabase 后才能保存修改。');return true}return false}
+/* items: [key,label,{warn,img,count,cls}] → resolves key or null */
+function choose(title,items,album){
+  return new Promise(res=>{const d=$('#chDlg');$('#chT').textContent=title||'';$('#chT').hidden=!title;
+    $('#chList').innerHTML=items.map(([k,l,o={}])=>album?
+      `<button class="ch album${o.cls?' '+o.cls:''}" data-k="${esc(k)}">${o.img?`<img src="${esc(o.img)}" alt="">`:`<span class="ph">${o.cls==='newa'?ICON_PLUS:''}</span>`}<span>${esc(l)}</span>${o.count!=null?`<small>${o.count} 张</small>`:''}</button>`:
+      `<button class="ch${o.warn?' warn':''}" data-k="${esc(k)}">${esc(l)}</button>`).join('');
+    let v=null;$('#chList').onclick=e=>{const b=e.target.closest('.ch');if(b){v=b.dataset.k;d.close()}};
     $('#chCancel').onclick=()=>d.close();d.onclose=()=>res(v);d.showModal()});
 }
-function pickAlbum(title,except){
-  const items=albums.filter(a=>a.id!==except).map(a=>[a.id,a.name]);
-  if(except!==NONE)items.push([NONE,'未分类']);
-  if(!items.length){ask('没有别的相册','先在首页新建一个相册。','知道了');return Promise.resolve(null)}
-  return choose(title,items);
+function albumItems(except,withNew){
+  const it=albums.filter(a=>a.id!==except).map(a=>{const l=photosOf(a.id);return [a.id,a.name,{img:l[0]?src(l[0],'thumb'):'',count:l.length}]});
+  if(except!==NONE)it.push([NONE,'未分类',{count:photosOf(NONE).length}]);
+  if(withNew)it.push(['__new','新建相册…',{cls:'newa'}]);
+  return it;
+}
+async function pickAlbum(title,except){
+  const it=albumItems(except,false);
+  if(!it.length){await say('没有别的相册','先在首页新建一个相册。');return null}
+  return choose(title,it,true);
 }
 
-/* ---------- cover flow with reflection ---------- */
+/* ---------- slider with reflection (photos keep their own shape) ---------- */
 let flowList=[],flowKey='',flowIdx=0,flowTimer=null,flowHover=false;
 function placeholders(){
-  const c=[['#3a3a44','#6b6b7a'],['#4a3b36','#8a6a5c'],['#2f3d4a','#5d7387'],['#3d3a2f','#7a7158'],['#43333d','#7d5f70']];
-  return c.map(([a,b],k)=>({id:'ph'+k,w:4,h:5,_u:'data:image/svg+xml,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="400" height="500"><defs><linearGradient id="g" x2="0" y2="1"><stop offset="0" stop-color="${b}"/><stop offset="1" stop-color="${a}"/></linearGradient></defs><rect width="400" height="500" fill="url(#g)"/><rect x="150" y="200" width="100" height="80" rx="10" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="6"/><circle cx="200" cy="240" r="20" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="6"/></svg>`),caption:'',ph:true}));
+  const c=[['#d9d6cf','#eeece7'],['#cfd6dd','#e9eef2'],['#ddd2cf','#f1e9e6'],['#d4dccf','#ebf0e6'],['#dcd5c9','#f0ebe2']];
+  return c.map(([a,b],k)=>({id:'ph'+k,w:4,h:3,_u:'data:image/svg+xml,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="400" height="300"><rect width="400" height="300" fill="${b}"/><rect x="160" y="110" width="80" height="62" rx="8" fill="none" stroke="${a}" stroke-width="6"/><circle cx="200" cy="141" r="15" fill="none" stroke="${a}" stroke-width="6"/></svg>`),caption:'',ph:true}));
 }
 function buildFlow(){
   const list=photos.length?[...photos].sort((a,b)=>(b.added||0)-(a.added||0)).slice(0,20):placeholders();
@@ -436,23 +433,19 @@ function buildFlow(){
   layoutFlow();
 }
 function layoutFlow(){
-  const n=flowList.length,els=$('#flow').children,sm=innerWidth<600,sp=Math.min(innerWidth*.17,200);
+  const n=flowList.length,els=$('#flow').children,sm=innerWidth<=640,sp=Math.min(innerWidth*.17,200);
   for(let i=0;i<els.length;i++){
     let d=i-flowIdx;if(n>2){if(d>n/2)d-=n;if(d<-n/2)d+=n}
     const a=Math.abs(d),el=els[i];
-    if(sm){ /* phones: one big photo that slides */
-      el.style.transform=`translateX(-50%) translateX(${d*innerWidth}px)`;
-      el.style.opacity=d===0?1:0;el.style.zIndex=d===0?2:1;el.style.pointerEvents=d===0?'':'none';el.style.setProperty('--dim',0);
-      continue;
-    }
+    if(sm){el.style.transform=`translateX(-50%) translateX(${d*innerWidth}px)`;el.style.opacity=d===0?1:0;el.style.zIndex=d===0?2:1;el.style.pointerEvents=d===0?'':'none';el.style.setProperty('--dim',0);continue}
     el.style.transform=`translateX(-50%) translateX(${d*sp}px) translateZ(${-a*140}px) rotateY(${d===0?0:(d<0?42:-42)}deg)`;
-    el.style.opacity=a>3?0:a===3?.5:1;el.style.setProperty('--dim',Math.min(a*.22,.6));el.style.zIndex=50-a;el.style.pointerEvents=a>3?'none':'';
+    el.style.opacity=a>3?0:a===3?.5:1;el.style.setProperty('--dim',Math.min(a*.2,.55));el.style.zIndex=50-a;el.style.pointerEvents=a>3?'none':'';
   }
   const p=flowList[flowIdx];
   $('#flowCap').innerHTML=p&&!p.ph?`<b>${esc(p.caption||albumName(inAlbum(p)?p.album:NONE))}</b>${esc(fmtDate(p.date))}`:(ready&&!photos.length?'上传第一批照片后，这里会自动轮播':'');
 }
 function flowGo(d){if(!flowList.length)return;flowIdx=(flowIdx+d+flowList.length)%flowList.length;layoutFlow()}
-function flowTick(){clearInterval(flowTimer);flowTimer=setInterval(()=>{if(!flowHover&&!document.hidden&&!$('#lb').open)flowGo(1)},reduce?6000:3200)}
+function flowTick(){clearInterval(flowTimer);flowTimer=setInterval(()=>{if(!flowHover&&!document.hidden&&!$('#lb').open&&route.v==='home')flowGo(1)},reduce?6000:3500)}
 $('#flow').addEventListener('click',e=>{const c=e.target.closest('.fc');if(!c)return;const k=+c.dataset.k;
   if(k!==flowIdx){flowIdx=k;layoutFlow();flowTick();return}
   const p=flowList[k];if(p.ph)return;const list=[...photos].sort(byDate);openLb(list,list.findIndex(x=>x.id===p.id))});
@@ -463,78 +456,79 @@ let sx=null;$('#stage').addEventListener('touchstart',e=>{sx=e.touches[0].client
 $('#stage').addEventListener('touchend',e=>{if(sx==null)return;const dx=e.changedTouches[0].clientX-sx;sx=null;if(Math.abs(dx)>40){flowGo(dx<0?1:-1);flowTick()}});
 let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(layoutFlow,120)});
 
+/* ---------- top bar ---------- */
+addEventListener('scroll',()=>{$('#nav').classList.toggle('scrolled',scrollY>50)},{passive:true});
+
 /* ---------- routing ---------- */
 function readRoute(){const h=location.hash.slice(1);route=h.startsWith('a-')?{v:'album',id:h.slice(2)}:{v:'home'}}
 addEventListener('hashchange',()=>{readRoute();exitSelect();render();scrollTo({top:0})});
 
 /* ---------- render ---------- */
 function render(){
-  const n=photos.length;
-  $('#sub').textContent=ready?(n?`${n} 张照片 · ${albums.length} 个相册`:'还没有照片，从上传第一批开始吧'):'正在打开…';
-  buildFlow();layoutFlow();
   const st=$('#status');
-  if(!ready||st.dataset.err){st.hidden=false;$('#home').hidden=$('#albumView').hidden=true;return}
-  st.hidden=true;
-  const inA=route.v==='album'&&(route.id===NONE||albums.some(a=>a.id===route.id));
-  document.body.classList.toggle('inAlbum',inA);
+  const inA=ready&&!st.dataset.err&&route.v==='album'&&(route.id===NONE||albums.some(a=>a.id===route.id));
+  $('#backBtn').hidden=!inA;$('#avSelect').hidden=!inA||!photosOf(route.id).length;
   $('#fab').textContent=inA&&route.id!==NONE?'＋ 上传照片到这个相册':'＋ 上传照片';
+  if(!ready||st.dataset.err){st.hidden=false;$('#home').hidden=$('#albumView').hidden=true;$('#sub').textContent=ready?'':'正在打开…';return}
+  st.hidden=true;
   if(inA)renderAlbum();else renderHome();
 }
 function renderHome(){
   $('#home').hidden=false;$('#albumView').hidden=true;
-  const loose=photosOf(NONE);
+  $('#title').textContent=siteName;$('#navTitle').textContent=siteName;
+  const n=photos.length;
+  $('#sub').textContent=n?`${n} 张照片 · ${albums.length} 个相册`:'还没有照片，点「上传照片」开始吧';
+  buildFlow();layoutFlow();
   const cards=albums.map(a=>({id:a.id,name:a.name,list:photosOf(a.id)}));
-  if(loose.length)cards.push({id:NONE,name:'未分类',list:loose});
-  $('#homeSub').textContent=albums.length?'点开一个相册慢慢看，或者新建一个':'先建一个相册，再往里放照片';
-  $('#albums').innerHTML=cards.map(c=>{const cov=c.list[0];const r=rangeTxt(c.list);
-    return `<a class="acard" href="#a-${esc(c.id)}"><div class="acov">${cov?`<img src="${esc(src(cov,'thumb'))}" alt="" loading="lazy">`:'<div class="none">还没有照片</div>'}${c.list.length?`<span class="n">${c.list.length} 张</span>`:''}</div><div><b>${esc(c.name)}</b><span class="d">${esc(r||'空相册')}</span></div></a>`}).join('')+
-   `<button class="acard anew" id="newAlbum"><div class="acov"><span><big>＋</big>新建相册</span></div><div><b>&nbsp;</b></div></button>`;
+  const loose=photosOf(NONE);if(loose.length)cards.push({id:NONE,name:'未分类',list:loose});
+  $('#albums').innerHTML=cards.map(c=>{const cov=c.list[0];
+    return `<a class="acard" href="#a-${esc(c.id)}"><div class="acov">${cov?`<img src="${esc(src(cov,'thumb'))}" alt="" loading="lazy">`:''}</div><b>${esc(c.name)}</b><span>${c.list.length} 张</span></a>`}).join('')+
+   `<button class="acard anew" id="newAlbum"><div class="acov"><div>${ICON_PLUS}新建相册</div></div></button>`;
 }
 function renderAlbum(){
   $('#home').hidden=true;$('#albumView').hidden=false;
   const id=route.id,list=photosOf(id);view=list;
-  $('#avTitle').textContent=albumName(id);
-  $('#avSub').textContent=list.length?`${list.length} 张照片${rangeTxt(list)?' · '+rangeTxt(list):''}`:'这个相册还是空的';
+  $('#title').textContent=albumName(id);$('#navTitle').textContent=albumName(id);
+  $('#sub').textContent=list.length?`${list.length} 张照片`:'这个相册还没有照片，点下面的「添加照片」';
   $('#avMore').hidden=id===NONE;
-  $('#avSelect').hidden=!list.length;
-  const groups=[];list.forEach((p,i)=>{const k=(p.date||'').slice(0,4)||'未知';let g=groups[groups.length-1];if(!g||g.k!==k)groups.push(g={k,items:[]});g.items.push([p,i])});
   $('#photoGrid').className=selecting?'selecting':'';
-  $('#photoGrid').innerHTML=list.length?groups.map(g=>{
-    return `<div class="month">${esc(g.k==='未知'?'日期未知':g.k+' 年')} · ${g.items.length} 张</div><div class="grid">${g.items.map(([p,i])=>{const r=ratio(p);
-      return `<button class="tile${sel.has(p.id)?' sel':''}" data-i="${i}" style="flex-grow:${r.toFixed(3)};flex-basis:calc(${r.toFixed(3)}*var(--h))" aria-label="${esc(p.caption||'照片')}"><i style="padding-bottom:${(100/r).toFixed(2)}%"></i><img src="${esc(src(p,'thumb'))}" loading="lazy" decoding="async" alt=""><span class="ck">✓</span></button>`}).join('')}</div>`}).join(''):
-    '<p class="empty">还没有照片。点「上传到这里」（手机上点屏幕底部的「＋ 上传照片到这个相册」），把照片放进这个相册。</p>';
+  $('#photoGrid').innerHTML=`<button class="tile add" id="addTile"><div>${ICON_PLUS}添加照片</div></button>`+
+    list.map((p,i)=>`<button class="tile${sel.has(p.id)?' sel':''}" data-i="${i}" aria-label="${esc(p.caption||'照片')}"><img src="${esc(src(p,'thumb'))}" loading="lazy" decoding="async" alt=""><span class="ck"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></span></button>`).join('');
   updSel();
 }
 
 $('#albums').addEventListener('click',e=>{if(e.target.closest('#newAlbum')){e.preventDefault();openAl(null)}});
+$('#newAlbumTop').onclick=()=>openAl(null);
 $('#backBtn').onclick=()=>{location.hash=''};
-$('#photoGrid').addEventListener('click',e=>{const t=e.target.closest('.tile');if(!t)return;const p=view[+t.dataset.i];
+$('#photoGrid').addEventListener('click',e=>{
+  if(e.target.closest('#addTile'))return openUp();
+  const t=e.target.closest('.tile');if(!t)return;const p=view[+t.dataset.i];
   if(selecting){sel.has(p.id)?sel.delete(p.id):sel.add(p.id);t.classList.toggle('sel');updSel()}else openLb(view,+t.dataset.i)});
 
 /* ---------- selection ---------- */
 function updSel(){
-  $('#selBar').hidden=!selecting;document.body.classList.toggle('selecting',selecting);$('#avSelect').textContent=selecting?'完成':'选择';
-  $('#selN').textContent=`已选 ${sel.size} 张`;
+  $('#selBar').hidden=!selecting;document.body.classList.toggle('selecting',selecting);
+  $('#avSelect').textContent=selecting?'取消':'选择';
+  $('#selN').textContent=sel.size?`已选 ${sel.size} 张`:'请点选照片';
+  $('#selMoveGo').disabled=$('#selDel').disabled=!sel.size;
 }
 function exitSelect(){selecting=false;sel.clear();$('#selBar').hidden=true;document.body.classList.remove('selecting')}
 $('#avSelect').onclick=()=>{selecting=!selecting;sel.clear();renderAlbum()};
-$('#selCancel').onclick=()=>{exitSelect();renderAlbum()};
 $('#selMoveGo').onclick=async()=>{
-  if(!sel.size){ask('还没选照片','先点几张照片，再移动。','知道了');return}
+  if(!sel.size)return;
   const to=await pickAlbum(`把 ${sel.size} 张照片移到`,route.id);if(!to||demoBlock())return;
-  const {error}=await sb.from('photos').update({album:to===NONE?null:to}).in('id',[...sel]);
-  if(error)return ask('移动失败',error.message,'知道了');
-  exitSelect();await load();
+  const n=sel.size,{error}=await sb.from('photos').update({album:to===NONE?null:to}).in('id',[...sel]);
+  if(error)return say('移动失败',error.message);
+  exitSelect();await load();toast(`已移到「${albumName(to)}」：${n} 张`);
 };
 $('#selDel').onclick=async()=>{
-  if(!sel.size){ask('还没选照片','先点几张照片，再删除。','知道了');return}
-  if(demoBlock())return;
+  if(!sel.size||demoBlock())return;
   const ids=[...sel],ps=photos.filter(p=>sel.has(p.id));
-  if(!await ask(`删除 ${ids.length} 张照片？`,'删除后找不回来。','删除'))return;
+  if(!await ask(`删除 ${ids.length} 张照片？`,'删除后找不回来。','删除',{warn:true}))return;
   const {error}=await sb.from('photos').delete().in('id',ids);
-  if(error)return ask('删除失败',error.message,'知道了');
+  if(error)return say('删除失败',error.message);
   sb.storage.from('photos').remove(ps.flatMap(p=>[p.full,p.thumb])).catch(()=>{});
-  exitSelect();await load();
+  exitSelect();await load();toast(`已删除 ${ids.length} 张`);
 };
 
 /* ---------- viewer ---------- */
@@ -548,18 +542,17 @@ function openLb(list,i){
   requestAnimationFrame(()=>{strip.scrollTo({left:i*strip.clientWidth,behavior:'instant'});info()});
 }
 function showHint(){let n=0;try{n=+localStorage.getItem('fg-hint')||0;localStorage.setItem('fg-hint',n+1)}catch(e){}
-  const h=$('#lbHint');h.hidden=n>=3;h.style.opacity=1;setTimeout(()=>h.style.opacity=0,2600)}
+  const h=$('#lbHint');h.hidden=n>=3;h.style.opacity=1;setTimeout(()=>h.style.opacity=0,2800)}
 function unzoom(){[...strip.children].forEach(f=>f.classList.remove('zoom'));lb.classList.remove('zoomed')}
 function go(d){unzoom();const i=Math.max(0,Math.min(lbList.length-1,lbIdx+d));strip.children[i]?.scrollIntoView({behavior:reduce?'instant':'smooth',inline:'center',block:'nearest'})}
 let sT;strip.addEventListener('scroll',()=>{clearTimeout(sT);sT=setTimeout(()=>{const i=Math.round(strip.scrollLeft/strip.clientWidth);if(i!==lbIdx){lbIdx=i;unzoom();info()}},80)});
 function info(){
   const p=lbList[lbIdx];if(!p)return;
   const cur=inAlbum(p)?p.album:NONE;
-  $('#count').textContent=`${lbIdx+1} / ${lbList.length}`;
-  $('#lbCap').textContent=p.caption||albumName(cur);
-  $('#lbMeta').textContent=`${fmtDate(p.date)} · ${albumName(cur)}`;
+  $('#lbDate').textContent=fmtDate(p.date);
+  $('#lbSub').textContent=`${albumName(cur)} · ${lbIdx+1} / ${lbList.length}`;
+  $('#lbCap').textContent=p.caption||'';
 }
-/* tap: show/hide bars · double tap: zoom */
 let tapT=null;
 strip.addEventListener('click',e=>{
   const f=e.target.closest('figure');if(!f)return;
@@ -567,44 +560,33 @@ strip.addEventListener('click',e=>{
   tapT=setTimeout(()=>{tapT=null;if(!f.classList.contains('zoom'))lb.classList.toggle('bare')},260);
 });
 function toggleZoom(f){
-  const z=!f.classList.contains('zoom');unzoom();
-  if(!z)return;
+  const z=!f.classList.contains('zoom');unzoom();if(!z)return;
   f.classList.add('zoom');lb.classList.add('zoomed');
   const img=f.querySelector('img');requestAnimationFrame(()=>{f.scrollLeft=(img.offsetWidth-f.clientWidth)/2;f.scrollTop=(img.offsetHeight-f.clientHeight)/2});
 }
-/* swipe down to close */
 let t0=null;
 strip.addEventListener('touchstart',e=>{if(e.touches.length===1)t0={x:e.touches[0].clientX,y:e.touches[0].clientY}},{passive:true});
 strip.addEventListener('touchend',e=>{if(!t0||lb.classList.contains('zoomed')){t0=null;return}
   const dx=e.changedTouches[0].clientX-t0.x,dy=e.changedTouches[0].clientY-t0.y;t0=null;
   if(dy>90&&Math.abs(dx)<70)lb.close()});
-
-/* edit sheet */
 const edDlg=$('#edDlg');
-function openEdit(focusAlbum){
-  const p=lbList[lbIdx];if(!p)return;
-  const cur=inAlbum(p)?p.album:'';
-  $('#edT').textContent=focusAlbum?'换到哪个相册':'编辑照片';
-  $('#eAlb').innerHTML=albums.map(a=>`<option value="${esc(a.id)}">${esc(a.name)}</option>`).join('')+'<option value="">未分类</option>';
-  $('#eAlb').value=cur;$('#eCap').value=p.caption||'';$('#eDate').value=p.date||'';
-  edDlg.showModal();if(focusAlbum)$('#eAlb').focus();
-}
-$('#tEdit').onclick=()=>openEdit(false);
-$('#tMove').onclick=async()=>{const p=lbList[lbIdx];if(!p)return;const to=await pickAlbum('换到哪个相册',inAlbum(p)?p.album:NONE);if(!to||demoBlock())return;
-  const {error}=await sb.from('photos').update({album:to===NONE?null:to}).eq('id',p.id);if(error)return ask('移动失败',error.message,'知道了');await load()};$('#edCancel').onclick=()=>edDlg.close();
+$('#tEdit').onclick=()=>{const p=lbList[lbIdx];if(!p)return;$('#eCap').value=p.caption||'';$('#eDate').value=p.date||'';edDlg.showModal()};
+$('#edCancel').onclick=()=>edDlg.close();
 $('#edForm').addEventListener('submit',async e=>{
   e.preventDefault();const p=lbList[lbIdx];if(!p||demoBlock())return;
-  const {error}=await sb.from('photos').update({caption:$('#eCap').value.trim(),album:$('#eAlb').value||null,taken:$('#eDate').value||p.date||null}).eq('id',p.id);
-  if(error)return ask('保存失败',error.message,'知道了');
-  edDlg.close();await load();
+  const {error}=await sb.from('photos').update({caption:$('#eCap').value.trim(),taken:$('#eDate').value||p.date||null}).eq('id',p.id);
+  if(error)return say('保存失败',error.message);
+  edDlg.close();await load();toast('已保存');
 });
+$('#tMove').onclick=async()=>{const p=lbList[lbIdx];if(!p)return;const to=await pickAlbum('换到哪个相册',inAlbum(p)?p.album:NONE);if(!to||demoBlock())return;
+  const {error}=await sb.from('photos').update({album:to===NONE?null:to}).eq('id',p.id);if(error)return say('移动失败',error.message);await load();toast(`已移到「${albumName(to)}」`)};
 $('#tDel').onclick=async()=>{
   const p=lbList[lbIdx];if(!p||demoBlock())return;
-  if(!await ask('删除这张照片？','删除后找不回来。','删除'))return;
+  if(!await ask('删除这张照片？','删除后找不回来。','删除',{warn:true}))return;
   const {error}=await sb.from('photos').delete().eq('id',p.id);
-  if(error)return ask('删除失败',error.message,'知道了');
+  if(error)return say('删除失败',error.message);
   sb.storage.from('photos').remove([p.full,p.thumb]).catch(()=>{});
-  await load();
+  await load();toast('已删除');
 };
 $('#prev').onclick=()=>go(-1);$('#next').onclick=()=>go(1);$('#close').onclick=()=>lb.close();
 lb.addEventListener('keydown',e=>{if(e.target.closest('input,select'))return;if(e.key==='ArrowLeft'){e.preventDefault();go(-1)}if(e.key==='ArrowRight'){e.preventDefault();go(1)}});
@@ -619,26 +601,24 @@ function refreshLb(){
 }
 
 /* ---------- upload ---------- */
-const upDlg=$('#upDlg');let picked=[];
+const upDlg=$('#upDlg');let picked=[],upAlbum='';
+function setUpAlbum(id){upAlbum=id;$('#upAlbumName').textContent=id==='__new'?'新建相册':albumName(id||NONE);$('#upNewWrap').hidden=id!=='__new'}
 function openUp(){
-  picked=[];$('#picked').innerHTML='';$('#upMsg').textContent='';$('#upMsg').className='msg';$('#prog').hidden=true;$('#prog i').style.width='0';$('#upGo').disabled=false;
-  $('#upAlbum').innerHTML=albums.map(a=>`<option value="${esc(a.id)}">${esc(a.name)}</option>`).join('')+'<option value="">未分类</option><option value="__new">＋ 新建相册…</option>';
-  $('#upAlbum').value=route.v==='album'?(route.id===NONE?'':route.id):(albums[0]?.id??'__new');
-  $('#upNewWrap').hidden=$('#upAlbum').value!=='__new';upDlg.showModal();
+  picked=[];$('#picked').innerHTML='';$('#pickT').textContent='从手机相册选照片';$('#upMsg').textContent='';$('#upMsg').className='msg';$('#prog').hidden=true;$('#prog i').style.width='0';$('#upGo').disabled=false;$('#upNew').value='';
+  setUpAlbum(route.v==='album'&&(route.id===NONE||albums.some(a=>a.id===route.id))?(route.id===NONE?'':route.id):(albums[0]?.id??'__new'));upDlg.showModal();
 }
 $('#upTop').onclick=openUp;$('#avUpload').onclick=openUp;$('#fab').onclick=openUp;$('#upCancel').onclick=()=>upDlg.close();
-$('#upAlbum').addEventListener('change',e=>{$('#upNewWrap').hidden=e.target.value!=='__new';if(e.target.value==='__new')$('#upNew').focus()});
+$('#upAlbumBtn').onclick=async()=>{const k=await choose('放进哪个相册',albumItems(null,true),true);if(k!=null){setUpAlbum(k===NONE?'':k);if(k==='__new')$('#upNew').focus()}};
 function setPicked(fs){
   picked=[...fs].filter(f=>f.type.startsWith('image/')||/\.(heic|heif)$/i.test(f.name));
   $('#picked').innerHTML='';
   picked.slice(0,24).forEach(f=>{const im=new Image();im.src=URL.createObjectURL(f);im.onload=im.onerror=()=>URL.revokeObjectURL(im.src);$('#picked').append(im)});
-  $('#upMsg').textContent=picked.length?`已选好 ${picked.length} 张，选好相册后点「开始上传」`+(picked.length>24?'（只预览前 24 张）':''):'没有可用的图片';
+  $('#pickT').textContent=picked.length?`已选 ${picked.length} 张（点这里重新选）`:'从手机相册选照片';
+  $('#upMsg').className='msg';$('#upMsg').textContent=picked.length?'选好相册后，点下面的「上传」':'没有可用的图片';
 }
 $('#files').addEventListener('change',e=>setPicked(e.target.files));
-const drop=$('#drop');
-['dragenter','dragover'].forEach(t=>drop.addEventListener(t,e=>{e.preventDefault();drop.classList.add('on')}));
-['dragleave','drop'].forEach(t=>drop.addEventListener(t,e=>{e.preventDefault();drop.classList.remove('on')}));
-drop.addEventListener('drop',e=>setPicked(e.dataTransfer.files));
+['dragenter','dragover'].forEach(t=>$('#upForm').addEventListener(t,e=>e.preventDefault()));
+$('#upForm').addEventListener('drop',e=>{e.preventDefault();setPicked(e.dataTransfer.files)});
 async function decode(f){
   try{return await createImageBitmap(f,{imageOrientation:'from-image'})}catch(e){}
   return await new Promise((res,rej)=>{const u=URL.createObjectURL(f),im=new Image();im.onload=()=>res(im);im.onerror=()=>{URL.revokeObjectURL(u);rej(new Error('decode'))};im.src=u});
@@ -653,20 +633,20 @@ const uid=()=>crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+Math
 $('#upForm').addEventListener('submit',async e=>{
   e.preventDefault();
   if(demoBlock())return;
-  if(!picked.length){$('#upMsg').textContent='请先选择照片';return}
-  let album=$('#upAlbum').value||null;
+  if(!picked.length){$('#upMsg').className='msg err';$('#upMsg').textContent='请先点上面的按钮选照片';return}
+  let album=upAlbum||null;
   if(album==='__new'){
-    const nm=$('#upNew').value.trim();if(!nm){$('#upMsg').textContent='请填写新相册的名称';$('#upNew').focus();return}
+    const nm=$('#upNew').value.trim();if(!nm){$('#upMsg').className='msg err';$('#upMsg').textContent='请填写新相册的名字';$('#upNew').focus();return}
     const r=await sb.from('albums').insert({name:nm,sort:Date.now()}).select('id').single();
     if(r.error){$('#upMsg').className='msg err';$('#upMsg').textContent='新建相册失败：'+r.error.message;return}
     album=r.data.id;
   }
-  $('#upGo').disabled=true;$('#prog').hidden=false;
+  $('#upGo').disabled=true;$('#prog').hidden=false;$('#upMsg').className='msg';
   const cap=$('#upCap').value.trim(),fixed=$('#upDate').value;
   let ok=0;const bad=[];
   for(let i=0;i<picked.length;i++){
     const f=picked[i];
-    $('#upMsg').textContent=`正在上传 ${i+1} / ${picked.length}…`;
+    $('#upMsg').textContent=`正在上传第 ${i+1} 张，共 ${picked.length} 张…`;
     try{
       const img=await decode(f);
       const big=await shrink(img,2400,.86),small=await shrink(img,800,.8);
@@ -682,14 +662,14 @@ $('#upForm').addEventListener('submit',async e=>{
   }
   $('#upGo').disabled=false;
   await load();
-  if(bad.length){$('#upMsg').className='msg err';$('#upMsg').textContent=`已上传 ${ok} 张；${bad.length} 张未成功：${bad.slice(0,5).join('、')}${bad.length>5?'…':''}。HEIC 格式请在手机设置里改为“兼容性最佳”或先转成 JPG；也可能是存储空间满了。`}
-  else{upDlg.close();$('#upForm').reset();picked=[];if(album&&route.id!==album)location.hash='a-'+album}
+  if(bad.length){$('#upMsg').className='msg err';$('#upMsg').textContent=`已上传 ${ok} 张，${bad.length} 张没成功。iPhone 照片请在「设置 → 相机 → 格式」里选「兼容性最佳」；也可能是存储空间满了。`}
+  else{upDlg.close();$('#upForm').reset();picked=[];toast(`已上传 ${ok} 张`);if(album&&route.id!==album)location.hash='a-'+album}
 });
 
 /* ---------- albums ---------- */
 const alDlg=$('#alDlg');let alEdit=null;
-$('#sug').innerHTML=SUG.map(s=>`<button type="button">${s}</button>`).join('');
-$('#sug').addEventListener('click',e=>{if(e.target.tagName==='BUTTON')$('#alName').value=e.target.textContent});
+$('#sug').innerHTML=SUG.map(s=>`<button type="button" class="b tint pill">${s}</button>`).join('');
+$('#sug').addEventListener('click',e=>{const b=e.target.closest('button');if(b)$('#alName').value=b.textContent});
 function openAl(edit){alEdit=edit;$('#alT').textContent=edit?'重命名相册':'新建相册';$('#alName').value=edit?albumName(edit):'';$('#sug').hidden=!!edit;$('#alMsg').textContent='';alDlg.showModal()}
 $('#alCancel').onclick=()=>alDlg.close();
 $('#alForm').addEventListener('submit',async e=>{
@@ -697,17 +677,20 @@ $('#alForm').addEventListener('submit',async e=>{
   if(albums.some(a=>a.name===nm&&a.id!==alEdit)){$('#alMsg').textContent='已经有同名的相册了';return}
   const r=alEdit?await sb.from('albums').update({name:nm}).eq('id',alEdit):await sb.from('albums').insert({name:nm,sort:Date.now()}).select('id').single();
   if(r.error){$('#alMsg').textContent='保存失败：'+r.error.message;return}
-  alDlg.close();await load();
+  alDlg.close();await load();toast(alEdit?'已重命名':'已新建相册');
   if(!alEdit&&r.data)location.hash='a-'+r.data.id;
 });
-$('#avMore').onclick=async()=>{const c=await choose('相册「'+albumName(route.id)+'」',[['ren','重命名相册'],['del','删除相册',1]]);if(c==='ren')openAl(route.id);if(c==='del')delAlbum()};
-const delAlbum=async()=>{
-  if(demoBlock())return;
-  const n=photosOf(route.id).length;
-  if(!await ask(`删除相册「${albumName(route.id)}」？`,n?`里面的 ${n} 张照片不会被删除，会移到「未分类」。`:'这个相册是空的。','删除相册'))return;
-  const {error}=await sb.from('albums').delete().eq('id',route.id);
-  if(error)return ask('删除失败',error.message,'知道了');
-  location.hash='';await load();
+$('#avMore').onclick=async()=>{
+  const c=await choose(`相册「${albumName(route.id)}」`,[['ren','重命名相册'],['del','删除相册',{warn:true}]]);
+  if(c==='ren')openAl(route.id);
+  if(c==='del'){
+    if(demoBlock())return;
+    const n=photosOf(route.id).length;
+    if(!await ask(`删除相册「${albumName(route.id)}」？`,n?`里面的 ${n} 张照片不会被删除，会移到「未分类」。`:'这个相册是空的。','删除',{warn:true}))return;
+    const {error}=await sb.from('albums').delete().eq('id',route.id);
+    if(error)return say('删除失败',error.message);
+    location.hash='';await load();toast('已删除相册');
+  }
 };
 
 /* ---------- data ---------- */
@@ -729,7 +712,7 @@ async function load(){
 }
 let lt;const later=()=>{clearTimeout(lt);lt=setTimeout(load,500)};
 
-/* ---------- membership (family code) ---------- */
+/* ---------- family code ---------- */
 async function isMember(){const {data,error}=await sb.rpc('is_member');return !error&&data===true}
 function showGate(msg){$('#gate').hidden=false;$('#gateMsg').textContent=msg||'';setTimeout(()=>$('#gateCode').focus(),50)}
 $('#gateForm').addEventListener('submit',async e=>{
@@ -745,7 +728,7 @@ $('#gateForm').addEventListener('submit',async e=>{
   }catch(err){$('#gateMsg').textContent=/anonymous/i.test(err.message||'')?'网站还没开启“匿名登录”，请按使用说明在 Supabase 里打开。':'出错了：'+(err.message||err)}
   finally{$('#gateGo').disabled=false}
 });
-$('#leaveBtn').onclick=async()=>{if(!await ask('在这台设备上退出？','下次打开需要重新输入家庭口令。','退出'))return;await sb.auth.signOut();location.reload()};
+$('#leaveBtn').onclick=async()=>{if(!await ask('在这台手机上退出？','下次打开需要重新输入家庭口令。','退出',{warn:true}))return;await sb.auth.signOut();location.reload()};
 
 let entered=false;
 function enter(){
@@ -755,18 +738,18 @@ function enter(){
   load();
 }
 
-/* ---------- example pictures when not configured ---------- */
+/* ---------- example pictures (not configured, or ?demo) ---------- */
 function demoPics(){
   const scenes=[['#f7b58c','#f6d9b8','#6c4b4b',1.5,'海边的傍晚','2026-08-14','a1'],['#9fd0f5','#e9f4ff','#2f6b9a',.75,'第一次放风筝','2026-08-02','a2'],['#ffd6a0','#fff1dc','#b0553a',1.33,'外婆八十大寿','2026-11-21','a3'],
    ['#c6d8ec','#f3f6fa','#4b5b70',1,'雪后的院子','2026-12-06','a4'],['#f2a7a0','#fde3d6','#7a3b3b',.8,'中秋团圆饭','2026-09-17','a3'],['#a8c5e8','#dfeefc','#30506f',1.78,'山顶日出','2026-10-03','a1'],['#e7c39a','#f8ecd9','#5c4632',1.33,'爸爸年轻时','1988-05-01','a4'],['#b9e0d2','#eef8f3','#3d6b5e',.75,'学会走路','2026-12-15','a2'],['#d9c2f0','#f4ecfb','#5b4a73',1.2,'春节放烟花','2026-02-17','a3'],['#ffc9a3','#fff0e3','#8a4b2f',.8,'奶奶的花园','2026-05-09','']];
   albums=[{id:'a1',name:'旅行'},{id:'a2',name:'孩子成长'},{id:'a3',name:'节日'},{id:'a4',name:'老照片'}];
   photos=scenes.map(([a,b,c,r,cap,date,al],k)=>{
-    const w=r>=1?480:Math.round(480*r),h=r>=1?Math.round(480/r):480;
+    const w=r>=1?960:Math.round(960*r),h=r>=1?Math.round(960/r):960;
     const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}"><defs><linearGradient id="g" x2="0" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient></defs><rect width="${w}" height="${h}" fill="url(#g)"/><circle cx="${w*.7}" cy="${h*.32}" r="${Math.min(w,h)*.1}" fill="#fff8e6"/><path d="M0 ${h*.72} L${w*.25} ${h*.5} L${w*.45} ${h*.66} L${w*.7} ${h*.46} L${w} ${h*.7} V${h} H0Z" fill="${c}"/><path d="M0 ${h*.86} Q${w*.5} ${h*.76} ${w} ${h*.88} V${h} H0Z" fill="${c}" opacity=".7"/></svg>`;
     return {id:'d'+k,_u:'data:image/svg+xml,'+encodeURIComponent(svg),w,h,caption:cap,date,album:al,added:Date.now()-k*864e5};
   });
   demo=true;ready=true;
-  const bn=$('#banner');bn.hidden=false;bn.textContent='示例画面：还没连接 Supabase。按「使用说明」填好 config.js 后，这里会显示你们上传的照片。';
+  const bn=$('#banner');bn.hidden=false;bn.textContent='示例画面：这里显示的是示例图片，不是你们的照片。';
 }
 
 /* ---------- start ---------- */
