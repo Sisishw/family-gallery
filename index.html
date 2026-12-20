@@ -131,30 +131,68 @@ dialog::backdrop{background:rgba(30,28,25,.4)}
 .sug button{border:1px solid var(--line);background:none;border-radius:999px;min-height:36px;padding:0 12px;font-size:14px}
 .sug button:hover{border-color:var(--ink)}
 
-/* viewer */
-#lb{width:100%;height:100%;max-width:none;max-height:none;border-radius:0;background:#1a1918;color:#eee;display:none;flex-direction:column}
+/* viewer: whole photo on one screen */
+#lb{width:100%;height:100%;height:100dvh;max-width:none;max-height:none;margin:0;border-radius:0;background:#141312;color:#eee;display:none;flex-direction:column;overflow:hidden}
 #lb[open]{display:flex}
-#strip{flex:1;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.lbtop{flex:none;display:flex;align-items:center;gap:10px;padding:max(8px,env(safe-area-inset-top,0px)) 12px 6px}
+.lbtop .sp{width:44px;flex:none}
+#count{flex:1;text-align:center;color:#a8a49d;font-size:15px}
+.ib{width:44px;height:44px;flex:none;border-radius:50%;border:0;background:rgba(255,255,255,.08);color:#fff;font-size:20px;display:grid;place-items:center}
+.ib:hover{background:rgba(255,255,255,.18)}
+#strip{flex:1;min-height:0;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior:contain}
 #strip::-webkit-scrollbar{display:none}
-#strip figure{flex:0 0 100%;scroll-snap-align:center;margin:0;display:grid;place-items:center;padding:60px 12px 8px;min-height:0}
-#strip img{max-width:100%;max-height:100%;object-fit:contain;border-radius:4px}
-.lbtop{position:absolute;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:max(8px,env(safe-area-inset-top,0px)) 12px 8px max(4vw,16px);z-index:2}
-.ib{width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.1);color:#fff;font-size:20px;display:grid;place-items:center}
-.ib:hover{background:rgba(255,255,255,.22)}
+#strip figure{flex:0 0 100%;height:100%;scroll-snap-align:center;margin:0;padding:6px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+#strip img{display:block;max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;user-select:none;-webkit-user-select:none;-webkit-user-drag:none}
+#strip figure.zoom{display:block;overflow:auto;padding:0}
+#strip figure.zoom img{max-width:none;max-height:none;width:230%}
+#lb.zoomed #strip{overflow-x:hidden;scroll-snap-type:none}
 .lnav{position:absolute;top:50%;transform:translateY(-50%);z-index:2}
 #prev{left:12px}#next{right:12px}
-@media(max-width:600px){.lnav{display:none}}
-#info{padding:14px max(4vw,16px) calc(16px + env(safe-area-inset-bottom,0px));display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;border-top:1px solid #222}
-#info .cap{font-size:17px;font-weight:600;flex:1 1 220px}
-#info .meta{color:#98989d;font-size:14px}
-#info .lnk{border:0;background:none;color:#c7c7cc;text-decoration:underline;min-height:40px}
-#info .lnk:hover{color:#fff}
-#info .lnk.del{color:#d98a74}
-#edit{display:none;width:100%;gap:10px;flex-wrap:wrap}
-#edit.on{display:flex}
-#edit .in{background:#1c1c1e;border-color:#333;color:#eee;flex:1 1 150px;width:auto}
-#count{color:#98989d;font-size:14px}
-#edit .pri{background:#e9e7e3;color:#1a1918;border-color:#e9e7e3}
+#info{flex:none;padding:8px 16px calc(8px + env(safe-area-inset-bottom,0px));border-top:1px solid #2a2826}
+.txtline{text-align:center;min-height:46px;max-width:640px;margin:0 auto}
+#lbCap{font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#lbMeta{color:#a8a49d;font-size:13px}
+.tools{display:flex;justify-content:space-around;max-width:420px;margin:4px auto 0}
+.tool{border:0;background:none;color:#e9e7e3;display:grid;justify-items:center;gap:3px;min-width:76px;min-height:54px;font-size:13px;padding:4px;border-radius:10px}
+.tool:hover{background:rgba(255,255,255,.06)}
+.tool svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.tool.del{color:#e39a86}
+#lb.bare .lbtop,#lb.bare #info,#lb.bare .lnav{visibility:hidden}
+#lbHint{position:absolute;left:50%;top:64px;transform:translateX(-50%);background:rgba(255,255,255,.12);color:#ddd;font-size:13px;padding:6px 12px;border-radius:8px;pointer-events:none;transition:opacity .6s;white-space:nowrap}
+
+/* album page bar */
+.avbar{position:sticky;top:0;z-index:8;display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:54px;background:color-mix(in srgb,var(--bg) 92%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);margin-inline:calc(-1*max(4vw,16px));padding-inline:max(4vw,16px);border-bottom:1px solid var(--line)}
+.avbar .back{margin:0}
+.avbar .txt{font-size:16px;color:var(--ink)}
+body.inAlbum #hero{display:none}
+#albumView .secHead{padding-top:22px}
+.fab{display:none}
+
+/* phones: like a photo album app */
+@media(max-width:600px){
+  .fab{display:grid;position:fixed;right:18px;bottom:calc(22px + env(safe-area-inset-bottom,0px));z-index:15;width:60px;height:60px;border-radius:50%;border:0;background:var(--ink);color:var(--bg);font-size:32px;font-weight:300;line-height:1;place-items:center;box-shadow:0 10px 28px rgba(40,35,30,.32)}
+  body.selecting .fab{display:none}
+  #upTop,#avUpload{display:none}
+  .lnav{display:none}
+  #stage{height:clamp(280px,44vh,380px)}
+  #albums{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 12px}
+  .acard b{font-size:15px}
+  .secHead{padding-top:28px;margin-bottom:16px}
+  #albumView .secHead{padding-top:16px}
+  #albumView .secHead .acts{width:100%}
+  #photoGrid{margin-inline:calc(-1*max(4vw,16px))}
+  .month{padding-inline:max(4vw,16px)}
+  .grid{gap:2px}
+  .grid::after{display:none}
+  .grid .tile{flex:0 0 calc((100% - 4px)/3)!important;border-radius:0}
+  .grid .tile i{padding-bottom:100%!important}
+  .tile:hover img{transform:none}
+  #selBar{left:12px;right:12px;transform:none;max-width:none;justify-content:space-between;border-radius:14px}
+  dialog:not(#lb){width:100%;max-width:100%;margin:auto 0 0;border-radius:16px 16px 0 0}
+  dialog:not(#lb) .dlg{padding-bottom:calc(24px + env(safe-area-inset-bottom,0px))}
+  dialog:not(#lb) .row .btn{flex:1;min-height:48px}
+  footer .wrap{padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}
+}
 </style>
 </head>
 <body>
@@ -199,13 +237,12 @@ dialog::backdrop{background:rgba(30,28,25,.4)}
   </section>
 
   <section id="albumView" hidden>
-    <button class="back" id="backBtn">‹ 全部相册</button>
+    <div class="avbar"><button class="back" id="backBtn">‹ 全部相册</button><button class="txt" id="avSelect">选择</button></div>
     <div class="secHead">
       <div><h2 id="avTitle"></h2><p id="avSub"></p></div>
       <div class="acts">
         <button class="txt" id="avRename">重命名</button>
         <button class="txt" id="avDelete">删除相册</button>
-        <button class="btn" id="avSelect">选择</button>
         <button class="btn pri" id="avUpload">上传到这里</button>
       </div>
     </div>
@@ -228,7 +265,7 @@ dialog::backdrop{background:rgba(30,28,25,.4)}
     <h3>上传照片</h3>
     <label id="drop" for="files">
       <input id="files" type="file" accept="image/*" multiple>
-      <span>点击选择照片，或把照片拖到这里<br><small>可一次选很多张，会自动压缩以节省空间</small></span>
+      <span><b>点这里选择照片</b><br><small>可以一次选很多张；电脑上也能直接把照片拖进来</small></span>
     </label>
     <div id="picked"></div>
     <div class="row2">
@@ -271,12 +308,35 @@ dialog::backdrop{background:rgba(30,28,25,.4)}
 </dialog>
 
 <dialog id="lb" aria-label="查看照片">
-  <div class="lbtop"><span id="count"></span><button class="ib" id="close" aria-label="关闭">✕</button></div>
+  <div class="lbtop"><button class="ib" id="close" aria-label="关闭">✕</button><span id="count"></span><span class="sp"></span></div>
   <button class="ib lnav" id="prev" aria-label="上一张">‹</button>
   <button class="ib lnav" id="next" aria-label="下一张">›</button>
   <div id="strip"></div>
-  <div id="info"></div>
+  <div id="lbHint">左右滑动换照片 · 双击放大 · 下滑关闭</div>
+  <div id="info">
+    <div class="txtline"><div id="lbCap"></div><div id="lbMeta"></div></div>
+    <div class="tools">
+      <button class="tool" id="tEdit"><svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg><span>编辑</span></button>
+      <button class="tool" id="tMove"><svg viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M10 13h6M13 10l3 3-3 3"/></svg><span>换相册</span></button>
+      <button class="tool del" id="tDel"><svg viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4h6v3"/></svg><span>删除</span></button>
+    </div>
+  </div>
 </dialog>
+
+<dialog id="edDlg">
+  <form class="dlg" id="edForm" method="dialog">
+    <h3 id="edT">编辑照片</h3>
+    <label>放在哪个相册<select id="eAlb" class="in"></select></label>
+    <label>描述<input id="eCap" class="in" type="text" placeholder="例如：外婆八十大寿"></label>
+    <label>拍摄日期<input id="eDate" class="in" type="date"></label>
+    <div class="row">
+      <button class="btn" type="button" id="edCancel">取消</button>
+      <button class="btn pri" type="submit">保存</button>
+    </div>
+  </form>
+</dialog>
+
+<button class="fab" id="fab" aria-label="上传照片">+</button>
 
 <script src="config.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.118.0/dist/umd/supabase.js"></script>
@@ -353,7 +413,7 @@ let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(layoutFlow,
 
 /* ---------- routing ---------- */
 function readRoute(){const h=location.hash.slice(1);route=h.startsWith('a-')?{v:'album',id:h.slice(2)}:{v:'home'}}
-addEventListener('hashchange',()=>{readRoute();exitSelect();render();scrollTo({top:route.v==='album'?$('main').offsetTop-10:0})});
+addEventListener('hashchange',()=>{readRoute();exitSelect();render();scrollTo({top:0})});
 
 /* ---------- render ---------- */
 function render(){
@@ -363,7 +423,9 @@ function render(){
   const st=$('#status');
   if(!ready||st.dataset.err){st.hidden=false;$('#home').hidden=$('#albumView').hidden=true;return}
   st.hidden=true;
-  if(route.v==='album'&&(route.id===NONE||albums.some(a=>a.id===route.id)))renderAlbum();else renderHome();
+  const inA=route.v==='album'&&(route.id===NONE||albums.some(a=>a.id===route.id));
+  document.body.classList.toggle('inAlbum',inA);
+  if(inA)renderAlbum();else renderHome();
 }
 function renderHome(){
   $('#home').hidden=false;$('#albumView').hidden=true;
@@ -387,7 +449,7 @@ function renderAlbum(){
   $('#photoGrid').innerHTML=list.length?groups.map(g=>{
     return `<div class="month">${esc(g.k==='未知'?'日期未知':g.k+' 年')} · ${g.items.length} 张</div><div class="grid">${g.items.map(([p,i])=>{const r=ratio(p);
       return `<button class="tile${sel.has(p.id)?' sel':''}" data-i="${i}" style="flex-grow:${r.toFixed(3)};flex-basis:calc(${r.toFixed(3)}*var(--h))" aria-label="${esc(p.caption||'照片')}"><i style="padding-bottom:${(100/r).toFixed(2)}%"></i><img src="${esc(src(p,'thumb'))}" loading="lazy" decoding="async" alt=""><span class="ck">✓</span></button>`}).join('')}</div>`}).join(''):
-    '<p class="empty">点右上角「上传到这里」，把照片放进这个相册。</p>';
+    '<p class="empty">还没有照片。点「上传到这里」（手机上点右下角的 ＋），把照片放进这个相册。</p>';
   updSel();
 }
 
@@ -398,11 +460,11 @@ $('#photoGrid').addEventListener('click',e=>{const t=e.target.closest('.tile');i
 
 /* ---------- selection ---------- */
 function updSel(){
-  $('#selBar').hidden=!selecting;$('#avSelect').textContent=selecting?'完成':'选择';
+  $('#selBar').hidden=!selecting;document.body.classList.toggle('selecting',selecting);$('#avSelect').textContent=selecting?'完成':'选择';
   $('#selN').textContent=`已选 ${sel.size} 张`;
   $('#selMove').innerHTML='<option value="">移到…</option>'+albums.filter(a=>a.id!==route.id).map(a=>`<option value="${esc(a.id)}">${esc(a.name)}</option>`).join('')+(route.id!==NONE?`<option value="${NONE}">未分类</option>`:'');
 }
-function exitSelect(){selecting=false;sel.clear();$('#selBar').hidden=true}
+function exitSelect(){selecting=false;sel.clear();$('#selBar').hidden=true;document.body.classList.remove('selecting')}
 $('#avSelect').onclick=()=>{selecting=!selecting;sel.clear();renderAlbum()};
 $('#selCancel').onclick=()=>{exitSelect();renderAlbum()};
 $('#selMoveGo').onclick=async()=>{
@@ -425,40 +487,73 @@ $('#selDel').onclick=async()=>{
 const lb=$('#lb'),strip=$('#strip');let lbList=[];
 function openLb(list,i){
   lbList=list;if(i<0)i=0;
-  strip.innerHTML=list.map(p=>`<figure><img src="${esc(src(p,'full'))}" loading="lazy" alt="${esc(p.caption||'照片')}"></figure>`).join('');
-  if(!lb.open)lb.showModal();lbIdx=i;
+  strip.innerHTML=list.map(p=>`<figure><img src="${esc(src(p,'full'))}" loading="lazy" decoding="async" alt="${esc(p.caption||'照片')}" draggable="false"></figure>`).join('');
+  lb.classList.remove('bare','zoomed');
+  if(!lb.open){lb.showModal();showHint()}
+  lbIdx=i;
   requestAnimationFrame(()=>{strip.scrollTo({left:i*strip.clientWidth,behavior:'instant'});info()});
 }
-function go(d){const i=Math.max(0,Math.min(lbList.length-1,lbIdx+d));strip.children[i]?.scrollIntoView({behavior:'smooth',inline:'center',block:'nearest'})}
-let sT;strip.addEventListener('scroll',()=>{clearTimeout(sT);sT=setTimeout(()=>{const i=Math.round(strip.scrollLeft/strip.clientWidth);if(i!==lbIdx){lbIdx=i;info()}},80)});
+function showHint(){let n=0;try{n=+localStorage.getItem('fg-hint')||0;localStorage.setItem('fg-hint',n+1)}catch(e){}
+  const h=$('#lbHint');h.hidden=n>=3;h.style.opacity=1;setTimeout(()=>h.style.opacity=0,2600)}
+function unzoom(){[...strip.children].forEach(f=>f.classList.remove('zoom'));lb.classList.remove('zoomed')}
+function go(d){unzoom();const i=Math.max(0,Math.min(lbList.length-1,lbIdx+d));strip.children[i]?.scrollIntoView({behavior:reduce?'instant':'smooth',inline:'center',block:'nearest'})}
+let sT;strip.addEventListener('scroll',()=>{clearTimeout(sT);sT=setTimeout(()=>{const i=Math.round(strip.scrollLeft/strip.clientWidth);if(i!==lbIdx){lbIdx=i;unzoom();info()}},80)});
 function info(){
   const p=lbList[lbIdx];if(!p)return;
+  const cur=inAlbum(p)?p.album:NONE;
   $('#count').textContent=`${lbIdx+1} / ${lbList.length}`;
-  const cur=inAlbum(p)?p.album:'';
-  const opts=['<option value="">未分类</option>'].concat(albums.map(a=>`<option value="${esc(a.id)}"${a.id===cur?' selected':''}>${esc(a.name)}</option>`)).join('');
-  $('#info').innerHTML=`<div class="cap">${esc(p.caption||albumName(cur||NONE))}</div><div class="meta">${esc(fmtDate(p.date))} · ${esc(albumName(cur||NONE))}</div><button class="lnk" id="eBtn">编辑 / 换相册</button><button class="lnk del" id="dBtn">删除</button>
-   <form id="edit"><input class="in" id="eCap" placeholder="描述" value="${esc(p.caption||'')}"><select class="in" id="eAlb" aria-label="相册">${opts}</select><input class="in" id="eDate" type="date" value="${esc(p.date||'')}" aria-label="拍摄日期"><button class="btn pri" type="submit">保存</button></form>`;
+  $('#lbCap').textContent=p.caption||albumName(cur);
+  $('#lbMeta').textContent=`${fmtDate(p.date)} · ${albumName(cur)}`;
 }
-$('#info').addEventListener('click',async e=>{
-  const p=lbList[lbIdx];if(!p)return;
-  if(e.target.id==='eBtn')$('#edit').classList.toggle('on');
-  if(e.target.id==='dBtn'){
-    if(demoBlock())return;
-    if(!await ask('删除这张照片？','删除后找不回来。','删除'))return;
-    const {error}=await sb.from('photos').delete().eq('id',p.id);
-    if(error)return ask('删除失败',error.message,'知道了');
-    sb.storage.from('photos').remove([p.full,p.thumb]).catch(()=>{});
-    await load();
-  }
+/* tap: show/hide bars · double tap: zoom */
+let tapT=null;
+strip.addEventListener('click',e=>{
+  const f=e.target.closest('figure');if(!f)return;
+  if(tapT){clearTimeout(tapT);tapT=null;toggleZoom(f);return}
+  tapT=setTimeout(()=>{tapT=null;if(!f.classList.contains('zoom'))lb.classList.toggle('bare')},260);
 });
-$('#info').addEventListener('submit',async e=>{
+function toggleZoom(f){
+  const z=!f.classList.contains('zoom');unzoom();
+  if(!z)return;
+  f.classList.add('zoom');lb.classList.add('zoomed');
+  const img=f.querySelector('img');requestAnimationFrame(()=>{f.scrollLeft=(img.offsetWidth-f.clientWidth)/2;f.scrollTop=(img.offsetHeight-f.clientHeight)/2});
+}
+/* swipe down to close */
+let t0=null;
+strip.addEventListener('touchstart',e=>{if(e.touches.length===1)t0={x:e.touches[0].clientX,y:e.touches[0].clientY}},{passive:true});
+strip.addEventListener('touchend',e=>{if(!t0||lb.classList.contains('zoomed')){t0=null;return}
+  const dx=e.changedTouches[0].clientX-t0.x,dy=e.changedTouches[0].clientY-t0.y;t0=null;
+  if(dy>90&&Math.abs(dx)<70)lb.close()});
+
+/* edit sheet */
+const edDlg=$('#edDlg');
+function openEdit(focusAlbum){
+  const p=lbList[lbIdx];if(!p)return;
+  const cur=inAlbum(p)?p.album:'';
+  $('#edT').textContent=focusAlbum?'换到哪个相册':'编辑照片';
+  $('#eAlb').innerHTML=albums.map(a=>`<option value="${esc(a.id)}">${esc(a.name)}</option>`).join('')+'<option value="">未分类</option>';
+  $('#eAlb').value=cur;$('#eCap').value=p.caption||'';$('#eDate').value=p.date||'';
+  edDlg.showModal();if(focusAlbum)$('#eAlb').focus();
+}
+$('#tEdit').onclick=()=>openEdit(false);$('#tMove').onclick=()=>openEdit(true);$('#edCancel').onclick=()=>edDlg.close();
+$('#edForm').addEventListener('submit',async e=>{
   e.preventDefault();const p=lbList[lbIdx];if(!p||demoBlock())return;
   const {error}=await sb.from('photos').update({caption:$('#eCap').value.trim(),album:$('#eAlb').value||null,taken:$('#eDate').value||p.date||null}).eq('id',p.id);
-  if(error)ask('保存失败',error.message,'知道了');else await load();
+  if(error)return ask('保存失败',error.message,'知道了');
+  edDlg.close();await load();
 });
+$('#tDel').onclick=async()=>{
+  const p=lbList[lbIdx];if(!p||demoBlock())return;
+  if(!await ask('删除这张照片？','删除后找不回来。','删除'))return;
+  const {error}=await sb.from('photos').delete().eq('id',p.id);
+  if(error)return ask('删除失败',error.message,'知道了');
+  sb.storage.from('photos').remove([p.full,p.thumb]).catch(()=>{});
+  await load();
+};
 $('#prev').onclick=()=>go(-1);$('#next').onclick=()=>go(1);$('#close').onclick=()=>lb.close();
 lb.addEventListener('keydown',e=>{if(e.target.closest('input,select'))return;if(e.key==='ArrowLeft'){e.preventDefault();go(-1)}if(e.key==='ArrowRight'){e.preventDefault();go(1)}});
-lb.addEventListener('close',()=>{strip.innerHTML=''});
+lb.addEventListener('close',()=>{strip.innerHTML='';unzoom()});
+let lbr;addEventListener('resize',()=>{if(!lb.open)return;clearTimeout(lbr);lbr=setTimeout(()=>strip.scrollTo({left:lbIdx*strip.clientWidth,behavior:'instant'}),100)});
 function refreshLb(){
   if(!lb.open)return;const was=lbList[lbIdx]?.id;
   const list=route.v==='album'?view:[...photos].sort(byDate);
@@ -475,7 +570,7 @@ function openUp(){
   $('#upAlbum').value=route.v==='album'?(route.id===NONE?'':route.id):(albums[0]?.id??'__new');
   $('#upNewWrap').hidden=$('#upAlbum').value!=='__new';upDlg.showModal();
 }
-$('#upTop').onclick=openUp;$('#avUpload').onclick=openUp;$('#upCancel').onclick=()=>upDlg.close();
+$('#upTop').onclick=openUp;$('#avUpload').onclick=openUp;$('#fab').onclick=openUp;$('#upCancel').onclick=()=>upDlg.close();
 $('#upAlbum').addEventListener('change',e=>{$('#upNewWrap').hidden=e.target.value!=='__new';if(e.target.value==='__new')$('#upNew').focus()});
 function setPicked(fs){
   picked=[...fs].filter(f=>f.type.startsWith('image/')||/\.(heic|heif)$/i.test(f.name));
